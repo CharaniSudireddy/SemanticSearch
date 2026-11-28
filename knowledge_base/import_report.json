@@ -1,0 +1,240 @@
+{
+  "documents_before": 3,
+  "documents_after": 25,
+  "index": {
+    "status": "ok",
+    "documents": 25,
+    "chunks": 1210,
+    "vectors": 1210,
+    "model": "sentence-transformers/all-MiniLM-L6-v2"
+  },
+  "results": [
+    {
+      "file": "python-tutorial-control-flow.md",
+      "result": "imported",
+      "id": "3c62a326610e",
+      "num_chunks": 69,
+      "tags": [
+        "Programming & Backend"
+      ],
+      "seconds": 1.0
+    },
+    {
+      "file": "fastapi-concurrency-and-async.md",
+      "result": "imported",
+      "id": "56770d7a5108",
+      "num_chunks": 47,
+      "tags": [
+        "Programming & Backend"
+      ],
+      "seconds": 0.8
+    },
+    {
+      "file": "rest-api-design-best-practices.md",
+      "result": "imported",
+      "id": "ee9183f97fdb",
+      "num_chunks": 80,
+      "tags": [
+        "Programming & Backend"
+      ],
+      "seconds": 1.2
+    },
+    {
+      "file": "postgresql-sql-language-tutorial.md",
+      "result": "imported",
+      "id": "c092753f9c67",
+      "num_chunks": 40,
+      "tags": [
+        "Programming & Backend"
+      ],
+      "seconds": 0.7
+    },
+    {
+      "file": "postgresql-indexes-and-query-performance.md",
+      "result": "imported",
+      "id": "33447c9a763a",
+      "num_chunks": 134,
+      "tags": [
+        "Programming & Backend"
+      ],
+      "seconds": 2.1
+    },
+    {
+      "file": "fastapi-oauth2-with-jwt.md",
+      "result": "imported",
+      "id": "fed689068d35",
+      "num_chunks": 22,
+      "tags": [
+        "Programming & Backend",
+        "Software Engineering & DevOps"
+      ],
+      "seconds": 0.4
+    },
+    {
+      "file": "machine-learning-overview.md",
+      "result": "imported",
+      "id": "e9d2a89c7d30",
+      "num_chunks": 142,
+      "tags": [
+        "AI & Machine Learning"
+      ],
+      "seconds": 1.8
+    },
+    {
+      "file": "natural-language-processing-overview.md",
+      "result": "imported",
+      "id": "c8378f733321",
+      "num_chunks": 36,
+      "tags": [
+        "AI & Machine Learning"
+      ],
+      "seconds": 0.5
+    },
+    {
+      "file": "getting-started-with-text-embeddings.md",
+      "result": "imported",
+      "id": "47029d12d827",
+      "num_chunks": 26,
+      "tags": [
+        "AI & Machine Learning",
+        "Semantic Search & RAG"
+      ],
+      "seconds": 0.4
+    },
+    {
+      "file": "prompt-engineering-and-llm-evaluation.md",
+      "result": "imported",
+      "id": "fdffd7c9c750",
+      "num_chunks": 54,
+      "tags": [
+        "AI & Machine Learning"
+      ],
+      "seconds": 0.9
+    },
+    {
+      "file": "vector-search-and-similarity.md",
+      "result": "imported",
+      "id": "9df852eebf2a",
+      "num_chunks": 27,
+      "tags": [
+        "Semantic Search & RAG"
+      ],
+      "seconds": 0.5
+    },
+    {
+      "file": "retrieval-augmented-generation.md",
+      "result": "imported",
+      "id": "7bc78712885b",
+      "num_chunks": 21,
+      "tags": [
+        "Semantic Search & RAG"
+      ],
+      "seconds": 0.4
+    },
+    {
+      "file": "semantic-search-with-sentence-transformers.md",
+      "result": "imported",
+      "id": "5ff5ecec8032",
+      "num_chunks": 23,
+      "tags": [
+        "Semantic Search & RAG"
+      ],
+      "seconds": 0.4
+    },
+    {
+      "file": "hybrid-search-keyword-and-vector.md",
+      "result": "imported",
+      "id": "c9f32fe9f360",
+      "num_chunks": 17,
+      "tags": [
+        "Semantic Search & RAG"
+      ],
+      "seconds": 0.3
+    },
+    {
+      "file": "retrieve-and-rerank-with-cross-encoders.md",
+      "result": "imported",
+      "id": "9d7c49485d16",
+      "num_chunks": 10,
+      "tags": [
+        "Semantic Search & RAG"
+      ],
+      "seconds": 0.1
+    },
+    {
+      "file": "introduction-to-ai-agents.md",
+      "result": "imported",
+      "id": "97d37e23ed49",
+      "num_chunks": 15,
+      "tags": [
+        "AI Agents"
+      ],
+      "seconds": 0.3
+    },
+    {
+      "file": "langgraph-overview-workflows-and-agents.md",
+      "result": "imported",
+      "id": "f211ebfe24e3",
+      "num_chunks": 39,
+      "tags": [
+        "AI Agents"
+      ],
+      "seconds": 0.6
+    },
+    {
+      "file": "docker-containers-and-isolation.md",
+      "result": "imported",
+      "id": "467c605813a0",
+      "num_chunks": 48,
+      "tags": [
+        "Software Engineering & DevOps"
+      ],
+      "seconds": 0.8
+    },
+    {
+      "file": "git-and-github-workflows.md",
+      "result": "imported",
+      "id": "3efbd3a06d7f",
+      "num_chunks": 24,
+      "tags": [
+        "Software Engineering & DevOps"
+      ],
+      "seconds": 0.3
+    },
+    {
+      "file": "software-testing-fundamentals.md",
+      "result": "imported",
+      "id": "6974ea868544",
+      "num_chunks": 57,
+      "tags": [
+        "Software Engineering & DevOps"
+      ],
+      "seconds": 0.9
+    },
+    {
+      "file": "owasp-authentication-cheat-sheet.md",
+      "result": "imported",
+      "id": "fdceee6c0b7b",
+      "num_chunks": 73,
+      "tags": [
+        "Software Engineering & DevOps"
+      ],
+      "seconds": 1.1
+    },
+    {
+      "file": "system-design-primer.md",
+      "result": "imported",
+      "id": "15494fa218b2",
+      "num_chunks": 203,
+      "tags": [
+        "Software Engineering & DevOps"
+      ],
+      "seconds": 2.2
+    }
+  ],
+  "preserved_existing": [
+    "cardiology.txt",
+    "python_guide.md",
+    "travel.txt"
+  ]
+}

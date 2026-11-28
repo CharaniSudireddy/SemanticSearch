@@ -1,0 +1,1131 @@
+{
+  "integrity": {
+    "documents_in_library": 25,
+    "knowledge_base_documents": 22,
+    "knowledge_base_passages": 1207,
+    "index_chunks": 1210,
+    "index_vectors": 1210,
+    "sum_of_document_passages": 1210,
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "documents": [
+      {
+        "file": "python-tutorial-control-flow.md",
+        "present": true,
+        "chars": 35661,
+        "passages": 69,
+        "collections": [
+          "Programming & Backend"
+        ]
+      },
+      {
+        "file": "fastapi-concurrency-and-async.md",
+        "present": true,
+        "chars": 21784,
+        "passages": 47,
+        "collections": [
+          "Programming & Backend"
+        ]
+      },
+      {
+        "file": "rest-api-design-best-practices.md",
+        "present": true,
+        "chars": 46588,
+        "passages": 80,
+        "collections": [
+          "Programming & Backend"
+        ]
+      },
+      {
+        "file": "postgresql-sql-language-tutorial.md",
+        "present": true,
+        "chars": 22038,
+        "passages": 40,
+        "collections": [
+          "Programming & Backend"
+        ]
+      },
+      {
+        "file": "postgresql-indexes-and-query-performance.md",
+        "present": true,
+        "chars": 75481,
+        "passages": 134,
+        "collections": [
+          "Programming & Backend"
+        ]
+      },
+      {
+        "file": "fastapi-oauth2-with-jwt.md",
+        "present": true,
+        "chars": 10160,
+        "passages": 22,
+        "collections": [
+          "Programming & Backend",
+          "Software Engineering & DevOps"
+        ]
+      },
+      {
+        "file": "machine-learning-overview.md",
+        "present": true,
+        "chars": 79719,
+        "passages": 142,
+        "collections": [
+          "AI & Machine Learning"
+        ]
+      },
+      {
+        "file": "natural-language-processing-overview.md",
+        "present": true,
+        "chars": 18407,
+        "passages": 36,
+        "collections": [
+          "AI & Machine Learning"
+        ]
+      },
+      {
+        "file": "getting-started-with-text-embeddings.md",
+        "present": true,
+        "chars": 14221,
+        "passages": 26,
+        "collections": [
+          "AI & Machine Learning",
+          "Semantic Search & RAG"
+        ]
+      },
+      {
+        "file": "prompt-engineering-and-llm-evaluation.md",
+        "present": true,
+        "chars": 28531,
+        "passages": 54,
+        "collections": [
+          "AI & Machine Learning"
+        ]
+      },
+      {
+        "file": "vector-search-and-similarity.md",
+        "present": true,
+        "chars": 14434,
+        "passages": 27,
+        "collections": [
+          "Semantic Search & RAG"
+        ]
+      },
+      {
+        "file": "retrieval-augmented-generation.md",
+        "present": true,
+        "chars": 13056,
+        "passages": 21,
+        "collections": [
+          "Semantic Search & RAG"
+        ]
+      },
+      {
+        "file": "semantic-search-with-sentence-transformers.md",
+        "present": true,
+        "chars": 13105,
+        "passages": 23,
+        "collections": [
+          "Semantic Search & RAG"
+        ]
+      },
+      {
+        "file": "hybrid-search-keyword-and-vector.md",
+        "present": true,
+        "chars": 8587,
+        "passages": 17,
+        "collections": [
+          "Semantic Search & RAG"
+        ]
+      },
+      {
+        "file": "retrieve-and-rerank-with-cross-encoders.md",
+        "present": true,
+        "chars": 4974,
+        "passages": 10,
+        "collections": [
+          "Semantic Search & RAG"
+        ]
+      },
+      {
+        "file": "introduction-to-ai-agents.md",
+        "present": true,
+        "chars": 8295,
+        "passages": 15,
+        "collections": [
+          "AI Agents"
+        ]
+      },
+      {
+        "file": "langgraph-overview-workflows-and-agents.md",
+        "present": true,
+        "chars": 25874,
+        "passages": 39,
+        "collections": [
+          "AI Agents"
+        ]
+      },
+      {
+        "file": "docker-containers-and-isolation.md",
+        "present": true,
+        "chars": 24560,
+        "passages": 48,
+        "collections": [
+          "Software Engineering & DevOps"
+        ]
+      },
+      {
+        "file": "git-and-github-workflows.md",
+        "present": true,
+        "chars": 11038,
+        "passages": 24,
+        "collections": [
+          "Software Engineering & DevOps"
+        ]
+      },
+      {
+        "file": "software-testing-fundamentals.md",
+        "present": true,
+        "chars": 26105,
+        "passages": 57,
+        "collections": [
+          "Software Engineering & DevOps"
+        ]
+      },
+      {
+        "file": "owasp-authentication-cheat-sheet.md",
+        "present": true,
+        "chars": 37082,
+        "passages": 73,
+        "collections": [
+          "Software Engineering & DevOps"
+        ]
+      },
+      {
+        "file": "system-design-primer.md",
+        "present": true,
+        "chars": 74738,
+        "passages": 203,
+        "collections": [
+          "Software Engineering & DevOps"
+        ]
+      }
+    ]
+  },
+  "retrieval": [
+    {
+      "question": "What is the difference between semantic search and keyword search?",
+      "expected": [
+        "semantic-search-with-sentence-transformers.md",
+        "hybrid-search-keyword-and-vector.md",
+        "vector-search-and-similarity.md"
+      ],
+      "semantic": {
+        "top": [
+          [
+            "semantic-search-with-sentence-transformers.md",
+            0.7335
+          ],
+          [
+            "semantic-search-with-sentence-transformers.md",
+            0.6885
+          ],
+          [
+            "semantic-search-with-sentence-transformers.md",
+            0.6365
+          ]
+        ],
+        "expected_found": true
+      },
+      "keyword": {
+        "top": [
+          [
+            "semantic-search-with-sentence-transformers.md",
+            1.0
+          ],
+          [
+            "semantic-search-with-sentence-transformers.md",
+            0.9629
+          ],
+          [
+            "hybrid-search-keyword-and-vector.md",
+            0.9221
+          ]
+        ],
+        "expected_found": true
+      },
+      "hybrid": {
+        "top": [
+          [
+            "semantic-search-with-sentence-transformers.md",
+            0.8401
+          ],
+          [
+            "semantic-search-with-sentence-transformers.md",
+            0.7982
+          ],
+          [
+            "semantic-search-with-sentence-transformers.md",
+            0.7494
+          ]
+        ],
+        "expected_found": true
+      }
+    },
+    {
+      "question": "How do vector embeddings represent textual meaning?",
+      "expected": [
+        "getting-started-with-text-embeddings.md",
+        "vector-search-and-similarity.md",
+        "semantic-search-with-sentence-transformers.md",
+        "natural-language-processing-overview.md"
+      ],
+      "semantic": {
+        "top": [
+          [
+            "getting-started-with-text-embeddings.md",
+            0.7274
+          ],
+          [
+            "vector-search-and-similarity.md",
+            0.6636
+          ],
+          [
+            "getting-started-with-text-embeddings.md",
+            0.5625
+          ]
+        ],
+        "expected_found": true
+      },
+      "keyword": {
+        "top": [
+          [
+            "vector-search-and-similarity.md",
+            1.0
+          ],
+          [
+            "getting-started-with-text-embeddings.md",
+            0.9085
+          ],
+          [
+            "vector-search-and-similarity.md",
+            0.7913
+          ]
+        ],
+        "expected_found": true
+      },
+      "hybrid": {
+        "top": [
+          [
+            "getting-started-with-text-embeddings.md",
+            0.7998
+          ],
+          [
+            "vector-search-and-similarity.md",
+            0.7981
+          ],
+          [
+            "vector-search-and-similarity.md",
+            0.6282
+          ]
+        ],
+        "expected_found": true
+      }
+    },
+    {
+      "question": "How does RAG reduce hallucinations in language models?",
+      "expected": [
+        "retrieval-augmented-generation.md"
+      ],
+      "semantic": {
+        "top": [
+          [
+            "natural-language-processing-overview.md",
+            0.4543
+          ],
+          [
+            "natural-language-processing-overview.md",
+            0.4145
+          ],
+          [
+            "natural-language-processing-overview.md",
+            0.3996
+          ]
+        ],
+        "expected_found": false
+      },
+      "keyword": {
+        "top": [
+          [
+            "natural-language-processing-overview.md",
+            1.0
+          ],
+          [
+            "natural-language-processing-overview.md",
+            0.9335
+          ],
+          [
+            "retrieval-augmented-generation.md",
+            0.8063
+          ]
+        ],
+        "expected_found": true
+      },
+      "hybrid": {
+        "top": [
+          [
+            "natural-language-processing-overview.md",
+            0.6726
+          ],
+          [
+            "natural-language-processing-overview.md",
+            0.6221
+          ],
+          [
+            "retrieval-augmented-generation.md",
+            0.5055
+          ]
+        ],
+        "expected_found": true
+      }
+    },
+    {
+      "question": "What is the role of a cross-encoder in reranking?",
+      "expected": [
+        "retrieve-and-rerank-with-cross-encoders.md"
+      ],
+      "semantic": {
+        "top": [
+          [
+            "retrieve-and-rerank-with-cross-encoders.md",
+            0.692
+          ],
+          [
+            "retrieve-and-rerank-with-cross-encoders.md",
+            0.6545
+          ],
+          [
+            "retrieve-and-rerank-with-cross-encoders.md",
+            0.6473
+          ]
+        ],
+        "expected_found": true
+      },
+      "keyword": {
+        "top": [
+          [
+            "retrieve-and-rerank-with-cross-encoders.md",
+            1.0
+          ],
+          [
+            "semantic-search-with-sentence-transformers.md",
+            0.8126
+          ],
+          [
+            "retrieve-and-rerank-with-cross-encoders.md",
+            0.8093
+          ]
+        ],
+        "expected_found": true
+      },
+      "hybrid": {
+        "top": [
+          [
+            "retrieve-and-rerank-with-cross-encoders.md",
+            0.8152
+          ],
+          [
+            "retrieve-and-rerank-with-cross-encoders.md",
+            0.6862
+          ],
+          [
+            "retrieve-and-rerank-with-cross-encoders.md",
+            0.6445
+          ]
+        ],
+        "expected_found": true
+      }
+    },
+    {
+      "question": "How does FastAPI handle asynchronous requests?",
+      "expected": [
+        "fastapi-concurrency-and-async.md"
+      ],
+      "semantic": {
+        "top": [
+          [
+            "fastapi-concurrency-and-async.md",
+            0.7749
+          ],
+          [
+            "fastapi-concurrency-and-async.md",
+            0.7738
+          ],
+          [
+            "fastapi-concurrency-and-async.md",
+            0.7659
+          ]
+        ],
+        "expected_found": true
+      },
+      "keyword": {
+        "top": [
+          [
+            "fastapi-concurrency-and-async.md",
+            1.0
+          ],
+          [
+            "fastapi-concurrency-and-async.md",
+            0.9114
+          ],
+          [
+            "fastapi-concurrency-and-async.md",
+            0.9026
+          ]
+        ],
+        "expected_found": true
+      },
+      "hybrid": {
+        "top": [
+          [
+            "fastapi-concurrency-and-async.md",
+            0.8202
+          ],
+          [
+            "fastapi-concurrency-and-async.md",
+            0.7912
+          ],
+          [
+            "fastapi-concurrency-and-async.md",
+            0.7868
+          ]
+        ],
+        "expected_found": true
+      }
+    },
+    {
+      "question": "What are the advantages of PostgreSQL indexing?",
+      "expected": [
+        "postgresql-indexes-and-query-performance.md"
+      ],
+      "semantic": {
+        "top": [
+          [
+            "postgresql-indexes-and-query-performance.md",
+            0.7702
+          ],
+          [
+            "postgresql-indexes-and-query-performance.md",
+            0.7549
+          ],
+          [
+            "postgresql-indexes-and-query-performance.md",
+            0.7219
+          ]
+        ],
+        "expected_found": true
+      },
+      "keyword": {
+        "top": [
+          [
+            "postgresql-indexes-and-query-performance.md",
+            1.0
+          ],
+          [
+            "postgresql-indexes-and-query-performance.md",
+            0.952
+          ],
+          [
+            "postgresql-indexes-and-query-performance.md",
+            0.6833
+          ]
+        ],
+        "expected_found": true
+      },
+      "hybrid": {
+        "top": [
+          [
+            "postgresql-indexes-and-query-performance.md",
+            0.8233
+          ],
+          [
+            "postgresql-indexes-and-query-performance.md",
+            0.7039
+          ],
+          [
+            "postgresql-indexes-and-query-performance.md",
+            0.7013
+          ]
+        ],
+        "expected_found": true
+      }
+    },
+    {
+      "question": "How do AI agents use tools?",
+      "expected": [
+        "introduction-to-ai-agents.md",
+        "langgraph-overview-workflows-and-agents.md"
+      ],
+      "semantic": {
+        "top": [
+          [
+            "introduction-to-ai-agents.md",
+            0.6808
+          ],
+          [
+            "introduction-to-ai-agents.md",
+            0.6737
+          ],
+          [
+            "introduction-to-ai-agents.md",
+            0.6682
+          ]
+        ],
+        "expected_found": true
+      },
+      "keyword": {
+        "top": [
+          [
+            "introduction-to-ai-agents.md",
+            1.0
+          ],
+          [
+            "introduction-to-ai-agents.md",
+            0.9983
+          ],
+          [
+            "introduction-to-ai-agents.md",
+            0.9448
+          ]
+        ],
+        "expected_found": true
+      },
+      "hybrid": {
+        "top": [
+          [
+            "introduction-to-ai-agents.md",
+            0.8078
+          ],
+          [
+            "introduction-to-ai-agents.md",
+            0.7846
+          ],
+          [
+            "introduction-to-ai-agents.md",
+            0.7821
+          ]
+        ],
+        "expected_found": true
+      }
+    },
+    {
+      "question": "What is the difference between an AI agent and a traditional LLM chatbot?",
+      "expected": [
+        "introduction-to-ai-agents.md",
+        "langgraph-overview-workflows-and-agents.md"
+      ],
+      "semantic": {
+        "top": [
+          [
+            "introduction-to-ai-agents.md",
+            0.642
+          ],
+          [
+            "introduction-to-ai-agents.md",
+            0.6082
+          ],
+          [
+            "introduction-to-ai-agents.md",
+            0.5748
+          ]
+        ],
+        "expected_found": true
+      },
+      "keyword": {
+        "top": [
+          [
+            "introduction-to-ai-agents.md",
+            1.0
+          ],
+          [
+            "system-design-primer.md",
+            0.911
+          ],
+          [
+            "introduction-to-ai-agents.md",
+            0.9105
+          ]
+        ],
+        "expected_found": true
+      },
+      "hybrid": {
+        "top": [
+          [
+            "introduction-to-ai-agents.md",
+            0.7852
+          ],
+          [
+            "introduction-to-ai-agents.md",
+            0.7026
+          ],
+          [
+            "introduction-to-ai-agents.md",
+            0.7008
+          ]
+        ],
+        "expected_found": true
+      }
+    },
+    {
+      "question": "How does Docker isolate application environments?",
+      "expected": [
+        "docker-containers-and-isolation.md"
+      ],
+      "semantic": {
+        "top": [
+          [
+            "docker-containers-and-isolation.md",
+            0.6984
+          ],
+          [
+            "docker-containers-and-isolation.md",
+            0.6713
+          ],
+          [
+            "docker-containers-and-isolation.md",
+            0.6681
+          ]
+        ],
+        "expected_found": true
+      },
+      "keyword": {
+        "top": [
+          [
+            "python_guide.md",
+            1.0
+          ],
+          [
+            "docker-containers-and-isolation.md",
+            0.8083
+          ],
+          [
+            "docker-containers-and-isolation.md",
+            0.7679
+          ]
+        ],
+        "expected_found": true
+      },
+      "hybrid": {
+        "top": [
+          [
+            "docker-containers-and-isolation.md",
+            0.686
+          ],
+          [
+            "docker-containers-and-isolation.md",
+            0.6704
+          ],
+          [
+            "docker-containers-and-isolation.md",
+            0.6521
+          ]
+        ],
+        "expected_found": true
+      }
+    },
+    {
+      "question": "What is hybrid retrieval?",
+      "expected": [
+        "hybrid-search-keyword-and-vector.md",
+        "retrieval-augmented-generation.md"
+      ],
+      "semantic": {
+        "top": [
+          [
+            "hybrid-search-keyword-and-vector.md",
+            0.4838
+          ],
+          [
+            "retrieval-augmented-generation.md",
+            0.4837
+          ],
+          [
+            "retrieval-augmented-generation.md",
+            0.4827
+          ]
+        ],
+        "expected_found": true
+      },
+      "keyword": {
+        "top": [
+          [
+            "retrieval-augmented-generation.md",
+            1.0
+          ],
+          [
+            "hybrid-search-keyword-and-vector.md",
+            0.9299
+          ],
+          [
+            "retrieval-augmented-generation.md",
+            0.8575
+          ]
+        ],
+        "expected_found": true
+      },
+      "hybrid": {
+        "top": [
+          [
+            "retrieval-augmented-generation.md",
+            0.6876
+          ],
+          [
+            "hybrid-search-keyword-and-vector.md",
+            0.6463
+          ],
+          [
+            "retrieval-augmented-generation.md",
+            0.6326
+          ]
+        ],
+        "expected_found": true
+      }
+    }
+  ],
+  "collections": [
+    {
+      "collection": "Programming & Backend",
+      "query": "how do indexes speed up queries",
+      "documents_in_collection": 6,
+      "result_files": [
+        "postgresql-indexes-and-query-performance.md"
+      ],
+      "only_collection_docs": true
+    },
+    {
+      "collection": "Semantic Search & RAG",
+      "query": "how are documents ranked for a query",
+      "documents_in_collection": 6,
+      "result_files": [
+        "retrieval-augmented-generation.md",
+        "retrieve-and-rerank-with-cross-encoders.md",
+        "semantic-search-with-sentence-transformers.md"
+      ],
+      "only_collection_docs": true
+    },
+    {
+      "collection": "AI Agents",
+      "query": "how does an agent decide what to do next",
+      "documents_in_collection": 2,
+      "result_files": [
+        "introduction-to-ai-agents.md",
+        "langgraph-overview-workflows-and-agents.md"
+      ],
+      "only_collection_docs": true
+    },
+    {
+      "collection": "Software Engineering & DevOps",
+      "query": "how should passwords be stored",
+      "documents_in_collection": 6,
+      "result_files": [
+        "fastapi-oauth2-with-jwt.md",
+        "owasp-authentication-cheat-sheet.md"
+      ],
+      "only_collection_docs": true
+    },
+    {
+      "collection": "AI & Machine Learning",
+      "query": "what is supervised learning",
+      "documents_in_collection": 4,
+      "result_files": [
+        "machine-learning-overview.md"
+      ],
+      "only_collection_docs": true
+    }
+  ],
+  "answers": [
+    {
+      "question": "What is the difference between semantic search and keyword search?",
+      "confidence": "high",
+      "sources": [
+        "semantic-search-with-sentence-transformers.md",
+        "semantic-search-with-sentence-transformers.md",
+        "semantic-search-with-sentence-transformers.md",
+        "hybrid-search-keyword-and-vector.md",
+        "hybrid-search-keyword-and-vector.md"
+      ],
+      "text": "Semantic search seeks to improve search accuracy by understanding the semantic meaning of the search query and the corpus to search over [1]. It can perform well given synonyms, abbreviations, and misspellings [1]. Keyword search engines, on the other hand, can only find documents based on lexical matches [1].\n\nIn contrast, hybrid search combines the strengths of both approaches, taking into account results' semantic similarity (vector search) and exact keyword relevance (BM25) [4]. This makes it more comprehensive and suitable for a wide range of search use cases [4].",
+      "error": null,
+      "citations": [
+        1,
+        4
+      ],
+      "cited_files": [
+        "semantic-search-with-sentence-transformers.md",
+        "hybrid-search-keyword-and-vector.md"
+      ],
+      "invalid_citations": [],
+      "cites_expected_document": true,
+      "expected_document_in_sources": true
+    },
+    {
+      "question": "How do vector embeddings represent textual meaning?",
+      "confidence": "high",
+      "sources": [
+        "getting-started-with-text-embeddings.md",
+        "vector-search-and-similarity.md",
+        "vector-search-and-similarity.md",
+        "getting-started-with-text-embeddings.md",
+        "vector-search-and-similarity.md"
+      ],
+      "text": "Vector embeddings represent textual meaning by capturing the semantic meaning of a piece of text in a vector space, consisting of a set of numbers that represent the text's features [2]. This representation allows for exciting applications, such as calculating the distance between different embeddings to determine how well the meaning of two sentences matches [1].",
+      "error": null,
+      "citations": [
+        1,
+        2
+      ],
+      "cited_files": [
+        "getting-started-with-text-embeddings.md",
+        "vector-search-and-similarity.md"
+      ],
+      "invalid_citations": [],
+      "cites_expected_document": true,
+      "expected_document_in_sources": true
+    },
+    {
+      "question": "How does RAG reduce hallucinations in language models?",
+      "confidence": "high",
+      "sources": [
+        "natural-language-processing-overview.md",
+        "natural-language-processing-overview.md",
+        "retrieval-augmented-generation.md",
+        "natural-language-processing-overview.md",
+        "retrieval-augmented-generation.md"
+      ],
+      "text": "RAG reduces hallucinations in language models by fetching relevant external knowledge at query time, which enhances the model's answers with context-specific information. This is because the model's training data is frozen at a point in time, and it can't ingest entire corpora at once [3]. By retrieving relevant information, RAG addresses the limitations of LLMs, such as hallucinations and lack of true understanding [1].",
+      "error": null,
+      "citations": [
+        1,
+        3
+      ],
+      "cited_files": [
+        "natural-language-processing-overview.md",
+        "retrieval-augmented-generation.md"
+      ],
+      "invalid_citations": [],
+      "cites_expected_document": true,
+      "expected_document_in_sources": true
+    },
+    {
+      "question": "What is the role of a cross-encoder in reranking?",
+      "confidence": "high",
+      "sources": [
+        "retrieve-and-rerank-with-cross-encoders.md",
+        "retrieve-and-rerank-with-cross-encoders.md",
+        "retrieve-and-rerank-with-cross-encoders.md",
+        "retrieve-and-rerank-with-cross-encoders.md",
+        "retrieve-and-rerank-with-cross-encoders.md"
+      ],
+      "text": "A cross-encoder plays a crucial role in reranking by scoring the relevancy of candidates for a given search query. It takes the query and a possible document as input, passing them simultaneously to a transformer network, which outputs a single score between 0 and 1 indicating how relevant the document is for the query [4]. This process improves the final results for the user by re-ranking the candidates [4]. The cross-encoder's performance is higher than other models, as it performs attention across the query and the document [4].",
+      "error": null,
+      "citations": [
+        4
+      ],
+      "cited_files": [
+        "retrieve-and-rerank-with-cross-encoders.md"
+      ],
+      "invalid_citations": [],
+      "cites_expected_document": true,
+      "expected_document_in_sources": true
+    },
+    {
+      "question": "How does FastAPI handle asynchronous requests?",
+      "confidence": "high",
+      "sources": [
+        "fastapi-concurrency-and-async.md",
+        "fastapi-concurrency-and-async.md",
+        "fastapi-concurrency-and-async.md",
+        "fastapi-concurrency-and-async.md",
+        "fastapi-concurrency-and-async.md"
+      ],
+      "text": "FastAPI handles asynchronous requests by allowing tasks to wait in line for a short period (some microseconds) for the computer/program to finish its task, and then come back to take the results and continue working with them [3]. This is in contrast to synchronous systems, which follow all steps in sequence before switching to a different task, even if those steps involve waiting [2].\n\nFastAPI's asynchronous nature is beneficial for web APIs, as it can handle many users with slow connections, and the waiting time is measured in microseconds [1]. This is because the execution time is consumed mostly by waiting for I/O operations, which are called \"I/O bound\" operations [3][4].\n\nFastAPI's asynchronous capabilities are one of its strengths, and it provides a level of performance comparable to Go, a compiled language closer to C [5].",
+      "error": null,
+      "citations": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "cited_files": [
+        "fastapi-concurrency-and-async.md",
+        "fastapi-concurrency-and-async.md",
+        "fastapi-concurrency-and-async.md",
+        "fastapi-concurrency-and-async.md",
+        "fastapi-concurrency-and-async.md"
+      ],
+      "invalid_citations": [],
+      "cites_expected_document": true,
+      "expected_document_in_sources": true
+    },
+    {
+      "question": "What are the advantages of PostgreSQL indexing?",
+      "confidence": "high",
+      "sources": [
+        "postgresql-indexes-and-query-performance.md",
+        "postgresql-indexes-and-query-performance.md",
+        "postgresql-indexes-and-query-performance.md",
+        "postgresql-indexes-and-query-performance.md",
+        "postgresql-indexes-and-query-performance.md"
+      ],
+      "text": "According to [1], the advantages of partial indexes include:\n\n* They can improve query performance by allowing the database to focus on the most relevant data.\n* They can prevent \"uninteresting\" values from being accessed via the index, even if an index scan might be profitable in that case.\n\nAdditionally, [4] states that indexes can benefit queries with `WHERE` or `JOIN` clauses, and can speed up queries with joins.",
+      "error": null,
+      "citations": [
+        1,
+        4
+      ],
+      "cited_files": [
+        "postgresql-indexes-and-query-performance.md",
+        "postgresql-indexes-and-query-performance.md"
+      ],
+      "invalid_citations": [],
+      "cites_expected_document": true,
+      "expected_document_in_sources": true
+    },
+    {
+      "question": "How do AI agents use tools?",
+      "confidence": "high",
+      "sources": [
+        "introduction-to-ai-agents.md",
+        "introduction-to-ai-agents.md",
+        "introduction-to-ai-agents.md",
+        "introduction-to-ai-agents.md",
+        "introduction-to-ai-agents.md"
+      ],
+      "text": "According to [1], a common format for writing actions in a multi-step agent is to write them as a JSON of tool names and arguments to use. This is a common format used by Anthropic, OpenAI, and many others.\n\nIn a multi-step agent, the LLM can write an action, in the form of some calls to external tools, which are then parsed to know which tool to execute and with which arguments [1].\n\nThe tools that the agent can access are listed in [2].\n\nThe multi-step agent has the following code structure:\n- A parser that extracts tool calls from the LLM output, in the format indicated by system prompt above [2].\n- A system prompt guiding the LLM on the agent logic, which includes the tool calling format to use [2].\n\nIn a multi-step agent, the LLM output controls the iteration and program continuation, which includes executing the next step [5]. This is represented by the code structure: `while llm_should_continue(): execute_next_step()` [5].",
+      "error": null,
+      "citations": [
+        1,
+        2,
+        5
+      ],
+      "cited_files": [
+        "introduction-to-ai-agents.md",
+        "introduction-to-ai-agents.md",
+        "introduction-to-ai-agents.md"
+      ],
+      "invalid_citations": [],
+      "cites_expected_document": true,
+      "expected_document_in_sources": true
+    },
+    {
+      "question": "What is the difference between an AI agent and a traditional LLM chatbot?",
+      "confidence": "high",
+      "sources": [
+        "introduction-to-ai-agents.md",
+        "introduction-to-ai-agents.md",
+        "introduction-to-ai-agents.md",
+        "introduction-to-ai-agents.md",
+        "introduction-to-ai-agents.md"
+      ],
+      "text": "An AI agent is a program where LLM outputs control the workflow [1]. This is in contrast to a traditional LLM chatbot, where the LLM output has no impact on program flow [2]. AI agents have varying levels of agency, which is the influence of the LLM's input on the code workflow [3]. The agency level can range from simple processor (LLM output has no impact) to multi-agent (LLM can start another agentic workflow) [2].",
+      "error": null,
+      "citations": [
+        1,
+        2,
+        3
+      ],
+      "cited_files": [
+        "introduction-to-ai-agents.md",
+        "introduction-to-ai-agents.md",
+        "introduction-to-ai-agents.md"
+      ],
+      "invalid_citations": [],
+      "cites_expected_document": true,
+      "expected_document_in_sources": true
+    },
+    {
+      "question": "How does Docker isolate application environments?",
+      "confidence": "high",
+      "sources": [
+        "docker-containers-and-isolation.md",
+        "docker-containers-and-isolation.md",
+        "docker-containers-and-isolation.md",
+        "docker-containers-and-isolation.md",
+        "docker-containers-and-isolation.md"
+      ],
+      "text": "Docker isolates application environments through several mechanisms. Namespaces provide the first and most straightforward form of isolation, preventing processes within a container from seeing or affecting processes in another container or the host system [3]. Each container also gets its own network stack, preventing privileged access to sockets or interfaces of another container [3].\n\nAdditionally, Docker allows you to share a directory between the Docker host and a guest container without limiting the access rights of the container, but this is not recommended and should only be done by trusted users [1]. Control Groups can also be used to isolate resources and prevent one container from affecting another [2].\n\nIt's also worth noting that Docker has security features similar to LXC containers, such as Seccomp and AppArmor security profiles [5].",
+      "error": null,
+      "citations": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "cited_files": [
+        "docker-containers-and-isolation.md",
+        "docker-containers-and-isolation.md",
+        "docker-containers-and-isolation.md",
+        "docker-containers-and-isolation.md"
+      ],
+      "invalid_citations": [],
+      "cites_expected_document": true,
+      "expected_document_in_sources": true
+    },
+    {
+      "question": "What is hybrid retrieval?",
+      "confidence": "high",
+      "sources": [
+        "retrieval-augmented-generation.md",
+        "hybrid-search-keyword-and-vector.md",
+        "retrieval-augmented-generation.md",
+        "retrieval-augmented-generation.md",
+        "hybrid-search-keyword-and-vector.md"
+      ],
+      "text": "Hybrid retrieval is a search method that combines keyword and vector-based search. It is described in [2] as a concept in Weaviate documentation, and a \"deep dive\" into its fusion algorithms is available in [5].",
+      "error": null,
+      "citations": [
+        2,
+        5
+      ],
+      "cited_files": [
+        "hybrid-search-keyword-and-vector.md",
+        "hybrid-search-keyword-and-vector.md"
+      ],
+      "invalid_citations": [],
+      "cites_expected_document": true,
+      "expected_document_in_sources": true
+    }
+  ],
+  "out_of_scope": [
+    {
+      "question": "What was the population of Lisbon in 1755?",
+      "passages_retrieved": 4,
+      "confidence": "low",
+      "confidence_reasons": [
+        "Even the best passage is only weakly related to the question."
+      ],
+      "text": "I couldn't find this in your documents.",
+      "error": null,
+      "citations": [],
+      "cited_files": [],
+      "invalid_citations": [],
+      "declined": true
+    },
+    {
+      "question": "What is the recommended dosage of ibuprofen for a ten-year-old child?",
+      "passages_retrieved": 10,
+      "confidence": "low",
+      "confidence_reasons": [
+        "Even the best passage is only weakly related to the question."
+      ],
+      "text": "I couldn't find this in your documents.",
+      "error": null,
+      "citations": [],
+      "cited_files": [],
+      "invalid_citations": [],
+      "declined": true
+    }
+  ],
+  "failures": [
+    "retrieval/semantic: How does RAG reduce hallucinations in language models?"
+  ]
+}

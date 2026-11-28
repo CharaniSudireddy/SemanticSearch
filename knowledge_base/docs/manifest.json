@@ -1,0 +1,443 @@
+[
+  {
+    "id": "python-control-flow",
+    "file": "python-tutorial-control-flow.md",
+    "title": "Python Tutorial: More Control Flow Tools",
+    "topic": "Python programming tutorial",
+    "publisher": "Python Software Foundation (docs.python.org)",
+    "license": "PSF Documentation License",
+    "collections": [
+      "Programming & Backend"
+    ],
+    "sources": [
+      "https://docs.python.org/3/tutorial/controlflow.html"
+    ],
+    "chars": 36863,
+    "words": 5821,
+    "sections": 29,
+    "sha256": "2e83967835f2b073aa068d3d5e7bdf762ec979963abb8cc7d5bee66b67b63266",
+    "status": "ok"
+  },
+  {
+    "id": "fastapi-async",
+    "file": "fastapi-concurrency-and-async.md",
+    "title": "FastAPI: Concurrency and async / await",
+    "topic": "FastAPI documentation and API development",
+    "publisher": "FastAPI (fastapi.tiangolo.com, source on GitHub)",
+    "license": "MIT",
+    "collections": [
+      "Programming & Backend"
+    ],
+    "sources": [
+      "https://fastapi.tiangolo.com/async/"
+    ],
+    "chars": 21815,
+    "words": 3692,
+    "sections": 24,
+    "sha256": "b8b263d264ee6a8fd306ab6a50a2fbc1e427b61212e0ff00ec6b67bb660e39dd",
+    "status": "ok"
+  },
+  {
+    "id": "rest-api-design",
+    "file": "rest-api-design-best-practices.md",
+    "title": "RESTful Web API Design (Azure Architecture Center)",
+    "topic": "REST API design principles",
+    "publisher": "Microsoft Learn",
+    "license": "CC BY 4.0",
+    "collections": [
+      "Programming & Backend"
+    ],
+    "sources": [
+      "https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design"
+    ],
+    "chars": 46793,
+    "words": 6936,
+    "sections": 31,
+    "sha256": "49dc89252e04260886628c431a98a8efe40fe7bdd7a68ba39543282188afb896",
+    "status": "ok"
+  },
+  {
+    "id": "postgresql-sql",
+    "file": "postgresql-sql-language-tutorial.md",
+    "title": "PostgreSQL Tutorial: The SQL Language",
+    "topic": "SQL and database fundamentals",
+    "publisher": "PostgreSQL Global Development Group (postgresql.org/docs)",
+    "license": "PostgreSQL License",
+    "collections": [
+      "Programming & Backend"
+    ],
+    "sources": [
+      "https://www.postgresql.org/docs/current/tutorial-sql-intro.html",
+      "https://www.postgresql.org/docs/current/tutorial-concepts.html",
+      "https://www.postgresql.org/docs/current/tutorial-table.html",
+      "https://www.postgresql.org/docs/current/tutorial-populate.html",
+      "https://www.postgresql.org/docs/current/tutorial-select.html",
+      "https://www.postgresql.org/docs/current/tutorial-join.html",
+      "https://www.postgresql.org/docs/current/tutorial-agg.html",
+      "https://www.postgresql.org/docs/current/tutorial-update.html",
+      "https://www.postgresql.org/docs/current/tutorial-delete.html"
+    ],
+    "chars": 22818,
+    "words": 3599,
+    "sections": 11,
+    "sha256": "55041c314af553583fcb8bd95d25c894b758979eee8dc4d08509616e860f680d",
+    "status": "ok"
+  },
+  {
+    "id": "postgresql-indexes",
+    "file": "postgresql-indexes-and-query-performance.md",
+    "title": "PostgreSQL: Indexes and Query Performance",
+    "topic": "PostgreSQL indexing and query optimization",
+    "publisher": "PostgreSQL Global Development Group (postgresql.org/docs)",
+    "license": "PostgreSQL License",
+    "collections": [
+      "Programming & Backend"
+    ],
+    "sources": [
+      "https://www.postgresql.org/docs/current/indexes-intro.html",
+      "https://www.postgresql.org/docs/current/indexes-types.html",
+      "https://www.postgresql.org/docs/current/indexes-multicolumn.html",
+      "https://www.postgresql.org/docs/current/indexes-partial.html",
+      "https://www.postgresql.org/docs/current/indexes-examine.html",
+      "https://www.postgresql.org/docs/current/using-explain.html"
+    ],
+    "chars": 78414,
+    "words": 11744,
+    "sections": 17,
+    "sha256": "373947c6b857ee3c1f45b32b6bb3ca55de0e4975f0eb4a16d7e56ae92cd9bb62",
+    "status": "ok"
+  },
+  {
+    "id": "fastapi-jwt",
+    "file": "fastapi-oauth2-with-jwt.md",
+    "title": "FastAPI: OAuth2 with Password (and hashing), Bearer with JWT tokens",
+    "topic": "Authentication and JWT",
+    "publisher": "FastAPI (fastapi.tiangolo.com, source on GitHub)",
+    "license": "MIT",
+    "collections": [
+      "Programming & Backend",
+      "Software Engineering & DevOps"
+    ],
+    "sources": [
+      "https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/"
+    ],
+    "chars": 10165,
+    "words": 1629,
+    "sections": 15,
+    "sha256": "8657b2ec7c04d6e4270988e49da25b0a069f0b5e0c1757c210682c1030e5f913",
+    "status": "ok"
+  },
+  {
+    "id": "machine-learning",
+    "file": "machine-learning-overview.md",
+    "title": "Machine Learning Fundamentals (Dive into Deep Learning, Ch. 1)",
+    "topic": "Machine learning fundamentals",
+    "publisher": "Dive into Deep Learning (d2l.ai)",
+    "license": "CC BY-SA 4.0",
+    "collections": [
+      "AI & Machine Learning"
+    ],
+    "sources": [
+      "https://d2l.ai/chapter_introduction/index.html"
+    ],
+    "chars": 79768,
+    "words": 12569,
+    "sections": 25,
+    "sha256": "44394c6a8d57ab123b891683fedc386026efb38095d694d21749ebf279178a0a",
+    "status": "ok"
+  },
+  {
+    "id": "nlp",
+    "file": "natural-language-processing-overview.md",
+    "title": "Natural Language Processing and Transformers (Hugging Face LLM Course, Ch. 1)",
+    "topic": "Natural language processing fundamentals",
+    "publisher": "Hugging Face LLM Course",
+    "license": "Apache-2.0",
+    "collections": [
+      "AI & Machine Learning"
+    ],
+    "sources": [
+      "https://huggingface.co/learn/llm-course/chapter1/2",
+      "https://huggingface.co/learn/llm-course/chapter1/4"
+    ],
+    "chars": 18413,
+    "words": 2911,
+    "sections": 15,
+    "sha256": "0231c34cfe25d1e2070b7dc7da15237adf3c42aea1b50cc598f74488ed2590d5",
+    "status": "ok"
+  },
+  {
+    "id": "embeddings",
+    "file": "getting-started-with-text-embeddings.md",
+    "title": "Getting Started With Embeddings (Sentence Transformers)",
+    "topic": "Sentence Transformers and text embeddings",
+    "publisher": "Hugging Face Blog",
+    "license": "Apache-2.0 (huggingface/blog repository)",
+    "collections": [
+      "AI & Machine Learning",
+      "Semantic Search & RAG"
+    ],
+    "sources": [
+      "https://huggingface.co/blog/getting-started-with-embeddings"
+    ],
+    "chars": 14336,
+    "words": 2164,
+    "sections": 10,
+    "sha256": "c14a9ff56ff0296d0271a2f4c9a5bb9c567df1248b1d3fa082e3256bbb75c0b7",
+    "status": "ok"
+  },
+  {
+    "id": "prompting",
+    "file": "prompt-engineering-and-llm-evaluation.md",
+    "title": "Prompt Engineering and LLM Evaluation",
+    "topic": "Prompt engineering and LLM evaluation",
+    "publisher": "Hugging Face (Transformers docs and Evaluation Guidebook)",
+    "license": "Apache-2.0 (Transformers docs); see huggingface/evaluation-guidebook",
+    "collections": [
+      "AI & Machine Learning"
+    ],
+    "sources": [
+      "https://huggingface.co/docs/transformers/tasks/prompting",
+      "https://github.com/huggingface/evaluation-guidebook/blob/main/contents/automated-benchmarks/basics.md",
+      "https://github.com/huggingface/evaluation-guidebook/blob/main/contents/human-evaluation/basics.md",
+      "https://github.com/huggingface/evaluation-guidebook/blob/main/contents/model-as-a-judge/basics.md"
+    ],
+    "chars": 28580,
+    "words": 4295,
+    "sections": 27,
+    "sha256": "a55267448b16dab5bb220c687907b3db003db9bf6152de46fcc02bbe2e151293",
+    "status": "ok"
+  },
+  {
+    "id": "vector-search",
+    "file": "vector-search-and-similarity.md",
+    "title": "Vector Search: Embeddings, Distance Metrics and ANN Indexes",
+    "topic": "Vector databases and similarity search",
+    "publisher": "Weaviate documentation",
+    "license": "BSD-3-Clause (weaviate/docs repository)",
+    "collections": [
+      "Semantic Search & RAG"
+    ],
+    "sources": [
+      "https://docs.weaviate.io/weaviate/concepts/search/vector-search"
+    ],
+    "chars": 14711,
+    "words": 2036,
+    "sections": 19,
+    "sha256": "b94104352fe2450098ff40422d19a57a8293a509a242f44621049d089e3f4aac",
+    "status": "ok"
+  },
+  {
+    "id": "rag",
+    "file": "retrieval-augmented-generation.md",
+    "title": "Retrieval and Retrieval-Augmented Generation (RAG)",
+    "topic": "Retrieval-augmented generation",
+    "publisher": "LangChain documentation (docs.langchain.com)",
+    "license": "MIT (langchain-ai/docs repository)",
+    "collections": [
+      "Semantic Search & RAG"
+    ],
+    "sources": [
+      "https://docs.langchain.com/oss/python/deepagents/retrieval"
+    ],
+    "chars": 13653,
+    "words": 1711,
+    "sections": 13,
+    "sha256": "91ba881e08b36f387590f57858b967a2575579d24efa7b18fb376d5d7204b003",
+    "status": "ok"
+  },
+  {
+    "id": "semantic-search",
+    "file": "semantic-search-with-sentence-transformers.md",
+    "title": "Semantic Search (Sentence Transformers)",
+    "topic": "Semantic search versus keyword search",
+    "publisher": "Sentence Transformers documentation (UKPLab)",
+    "license": "Apache-2.0",
+    "collections": [
+      "Semantic Search & RAG"
+    ],
+    "sources": [
+      "https://sbert.net/examples/sentence_transformer/applications/semantic-search/README.html"
+    ],
+    "chars": 13296,
+    "words": 1713,
+    "sections": 15,
+    "sha256": "33fab5367a477afdae6c039368d55103aa2d7b4de9886c77f5e9896cde3c0d88",
+    "status": "ok"
+  },
+  {
+    "id": "hybrid-search",
+    "file": "hybrid-search-keyword-and-vector.md",
+    "title": "Hybrid Search: Combining Keyword (BM25) and Vector Search",
+    "topic": "Hybrid retrieval",
+    "publisher": "Weaviate documentation",
+    "license": "BSD-3-Clause (weaviate/docs repository)",
+    "collections": [
+      "Semantic Search & RAG"
+    ],
+    "sources": [
+      "https://docs.weaviate.io/weaviate/concepts/search/hybrid-search"
+    ],
+    "chars": 8723,
+    "words": 1282,
+    "sections": 13,
+    "sha256": "0eb2ed419eedf2247dbc0a3b3c02f390fae53242d6bcc87e6f7a12fff4270531",
+    "status": "ok"
+  },
+  {
+    "id": "retrieve-rerank",
+    "file": "retrieve-and-rerank-with-cross-encoders.md",
+    "title": "Retrieve & Re-Rank: Bi-Encoders and Cross-Encoders",
+    "topic": "Cross-encoder reranking",
+    "publisher": "Sentence Transformers documentation (UKPLab)",
+    "license": "Apache-2.0",
+    "collections": [
+      "Semantic Search & RAG"
+    ],
+    "sources": [
+      "https://sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html"
+    ],
+    "chars": 4983,
+    "words": 706,
+    "sections": 8,
+    "sha256": "6907ee2683ce2d66c74563b5baacffc053639c5a0307e70a0b6d2bd0e26e58c8",
+    "status": "ok"
+  },
+  {
+    "id": "ai-agents",
+    "file": "introduction-to-ai-agents.md",
+    "title": "Introduction to AI Agents (smolagents conceptual guide)",
+    "topic": "AI agent architecture and concepts",
+    "publisher": "Hugging Face smolagents documentation",
+    "license": "Apache-2.0",
+    "collections": [
+      "AI Agents"
+    ],
+    "sources": [
+      "https://huggingface.co/docs/smolagents/conceptual_guides/intro_agents"
+    ],
+    "chars": 8635,
+    "words": 1365,
+    "sections": 6,
+    "sha256": "ab37319dd18c7241f08ca537b7934222a7c74973f88cd4abb30680c4ab0036e7",
+    "status": "ok"
+  },
+  {
+    "id": "langgraph",
+    "file": "langgraph-overview-workflows-and-agents.md",
+    "title": "LangGraph: Overview, Workflows and Agents",
+    "topic": "LangGraph documentation and agent workflows",
+    "publisher": "LangChain documentation (docs.langchain.com)",
+    "license": "MIT (langchain-ai/docs repository)",
+    "collections": [
+      "AI Agents"
+    ],
+    "sources": [
+      "https://docs.langchain.com/oss/python/langgraph/overview",
+      "https://docs.langchain.com/oss/python/langgraph/workflows-agents"
+    ],
+    "chars": 26988,
+    "words": 3188,
+    "sections": 85,
+    "sha256": "3b9d7644513dcd0fbc72b5731f024cf11b5ebbf884125a13824a76163b1c7397",
+    "status": "ok"
+  },
+  {
+    "id": "docker",
+    "file": "docker-containers-and-isolation.md",
+    "title": "Docker: What Is a Container, and How Docker Isolates Workloads",
+    "topic": "Docker and containerization",
+    "publisher": "Docker documentation (docs.docker.com)",
+    "license": "Apache-2.0 (docker/docs repository)",
+    "collections": [
+      "Software Engineering & DevOps"
+    ],
+    "sources": [
+      "https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/",
+      "https://docs.docker.com/engine/security/"
+    ],
+    "chars": 24561,
+    "words": 3949,
+    "sections": 20,
+    "sha256": "9098afc005959e3cf2d803b4ce2b4412accb747c508896a13e27226b893f232f",
+    "status": "ok"
+  },
+  {
+    "id": "git",
+    "file": "git-and-github-workflows.md",
+    "title": "Git and GitHub Workflows: Branching Workflows and GitHub Flow",
+    "topic": "Git and GitHub workflows",
+    "publisher": "Pro Git (git-scm.com) and GitHub Docs",
+    "license": "Pro Git: CC BY-NC-SA 3.0; GitHub Docs: CC BY 4.0",
+    "collections": [
+      "Software Engineering & DevOps"
+    ],
+    "sources": [
+      "https://git-scm.com/book/en/v2/Git-Branching-Branching-Workflows",
+      "https://docs.github.com/en/get-started/using-github/github-flow"
+    ],
+    "chars": 11049,
+    "words": 1804,
+    "sections": 16,
+    "sha256": "538409ddb52394784df50ba5f208b34fdcdc3ef477fb41350e05876982569293",
+    "status": "ok"
+  },
+  {
+    "id": "software-testing",
+    "file": "software-testing-fundamentals.md",
+    "title": "Software Testing Fundamentals: Testing Overview and Unit Testing Best Practices",
+    "topic": "Software testing fundamentals",
+    "publisher": "Microsoft Learn (.NET documentation)",
+    "license": "CC BY 4.0",
+    "collections": [
+      "Software Engineering & DevOps"
+    ],
+    "sources": [
+      "https://learn.microsoft.com/en-us/dotnet/core/testing/",
+      "https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-best-practices"
+    ],
+    "chars": 26239,
+    "words": 3953,
+    "sections": 40,
+    "sha256": "9b0386b3a3a9796e835fdae8cddddebf9b6c7f4712c005c18f61203c2c33901d",
+    "status": "ok"
+  },
+  {
+    "id": "owasp-auth",
+    "file": "owasp-authentication-cheat-sheet.md",
+    "title": "OWASP Authentication Cheat Sheet",
+    "topic": "Authentication and JWT",
+    "publisher": "OWASP Cheat Sheet Series",
+    "license": "CC BY-SA 4.0",
+    "collections": [
+      "Software Engineering & DevOps"
+    ],
+    "sources": [
+      "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+    ],
+    "chars": 37322,
+    "words": 5577,
+    "sections": 50,
+    "sha256": "96a2c4eb495c47710bc12f20e9b21d1719b65405beda03741c74b976979ea7d4",
+    "status": "ok"
+  },
+  {
+    "id": "system-design",
+    "file": "system-design-primer.md",
+    "title": "The System Design Primer",
+    "topic": "System design fundamentals",
+    "publisher": "donnemartin/system-design-primer (GitHub)",
+    "license": "CC BY 4.0",
+    "collections": [
+      "Software Engineering & DevOps"
+    ],
+    "sources": [
+      "https://github.com/donnemartin/system-design-primer"
+    ],
+    "chars": 76078,
+    "words": 11836,
+    "sections": 174,
+    "sha256": "272b168c70dd55c68974651515da1d4579fb06bba672a19004a677c9c4c1829a",
+    "status": "ok"
+  }
+]

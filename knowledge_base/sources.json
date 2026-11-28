@@ -1,0 +1,514 @@
+{
+  "collections": [
+    "Programming & Backend",
+    "AI & Machine Learning",
+    "Semantic Search & RAG",
+    "AI Agents",
+    "Software Engineering & DevOps"
+  ],
+  "documents": [
+    {
+      "id": "python-control-flow",
+      "file": "python-tutorial-control-flow.md",
+      "title": "Python Tutorial: More Control Flow Tools",
+      "topic": "Python programming tutorial",
+      "publisher": "Python Software Foundation (docs.python.org)",
+      "license": "PSF Documentation License",
+      "collections": [
+        "Programming & Backend"
+      ],
+      "parts": [
+        {
+          "url": "https://docs.python.org/3/tutorial/controlflow.html",
+          "kind": "html",
+          "select": "//div[@role='main']"
+        }
+      ]
+    },
+    {
+      "id": "fastapi-async",
+      "file": "fastapi-concurrency-and-async.md",
+      "title": "FastAPI: Concurrency and async / await",
+      "topic": "FastAPI documentation and API development",
+      "publisher": "FastAPI (fastapi.tiangolo.com, source on GitHub)",
+      "license": "MIT",
+      "collections": [
+        "Programming & Backend"
+      ],
+      "parts": [
+        {
+          "url": "https://raw.githubusercontent.com/fastapi/fastapi/master/docs/en/docs/async.md",
+          "page": "https://fastapi.tiangolo.com/async/",
+          "kind": "md"
+        }
+      ]
+    },
+    {
+      "id": "rest-api-design",
+      "file": "rest-api-design-best-practices.md",
+      "title": "RESTful Web API Design (Azure Architecture Center)",
+      "topic": "REST API design principles",
+      "publisher": "Microsoft Learn",
+      "license": "CC BY 4.0",
+      "collections": [
+        "Programming & Backend"
+      ],
+      "parts": [
+        {
+          "url": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design",
+          "kind": "html",
+          "select": "//main//div[@class='content']"
+        }
+      ]
+    },
+    {
+      "id": "postgresql-sql",
+      "file": "postgresql-sql-language-tutorial.md",
+      "title": "PostgreSQL Tutorial: The SQL Language",
+      "topic": "SQL and database fundamentals",
+      "publisher": "PostgreSQL Global Development Group (postgresql.org/docs)",
+      "license": "PostgreSQL License",
+      "collections": [
+        "Programming & Backend"
+      ],
+      "parts": [
+        {
+          "url": "https://www.postgresql.org/docs/current/tutorial-sql-intro.html",
+          "kind": "html",
+          "select": "//div[@id='docContent']"
+        },
+        {
+          "url": "https://www.postgresql.org/docs/current/tutorial-concepts.html",
+          "kind": "html",
+          "select": "//div[@id='docContent']"
+        },
+        {
+          "url": "https://www.postgresql.org/docs/current/tutorial-table.html",
+          "kind": "html",
+          "select": "//div[@id='docContent']"
+        },
+        {
+          "url": "https://www.postgresql.org/docs/current/tutorial-populate.html",
+          "kind": "html",
+          "select": "//div[@id='docContent']"
+        },
+        {
+          "url": "https://www.postgresql.org/docs/current/tutorial-select.html",
+          "kind": "html",
+          "select": "//div[@id='docContent']"
+        },
+        {
+          "url": "https://www.postgresql.org/docs/current/tutorial-join.html",
+          "kind": "html",
+          "select": "//div[@id='docContent']"
+        },
+        {
+          "url": "https://www.postgresql.org/docs/current/tutorial-agg.html",
+          "kind": "html",
+          "select": "//div[@id='docContent']"
+        },
+        {
+          "url": "https://www.postgresql.org/docs/current/tutorial-update.html",
+          "kind": "html",
+          "select": "//div[@id='docContent']"
+        },
+        {
+          "url": "https://www.postgresql.org/docs/current/tutorial-delete.html",
+          "kind": "html",
+          "select": "//div[@id='docContent']"
+        }
+      ]
+    },
+    {
+      "id": "postgresql-indexes",
+      "file": "postgresql-indexes-and-query-performance.md",
+      "title": "PostgreSQL: Indexes and Query Performance",
+      "topic": "PostgreSQL indexing and query optimization",
+      "publisher": "PostgreSQL Global Development Group (postgresql.org/docs)",
+      "license": "PostgreSQL License",
+      "collections": [
+        "Programming & Backend"
+      ],
+      "parts": [
+        {
+          "url": "https://www.postgresql.org/docs/current/indexes-intro.html",
+          "kind": "html",
+          "select": "//div[@id='docContent']"
+        },
+        {
+          "url": "https://www.postgresql.org/docs/current/indexes-types.html",
+          "kind": "html",
+          "select": "//div[@id='docContent']"
+        },
+        {
+          "url": "https://www.postgresql.org/docs/current/indexes-multicolumn.html",
+          "kind": "html",
+          "select": "//div[@id='docContent']"
+        },
+        {
+          "url": "https://www.postgresql.org/docs/current/indexes-partial.html",
+          "kind": "html",
+          "select": "//div[@id='docContent']"
+        },
+        {
+          "url": "https://www.postgresql.org/docs/current/indexes-examine.html",
+          "kind": "html",
+          "select": "//div[@id='docContent']"
+        },
+        {
+          "url": "https://www.postgresql.org/docs/current/using-explain.html",
+          "kind": "html",
+          "select": "//div[@id='docContent']"
+        }
+      ]
+    },
+    {
+      "id": "fastapi-jwt",
+      "file": "fastapi-oauth2-with-jwt.md",
+      "title": "FastAPI: OAuth2 with Password (and hashing), Bearer with JWT tokens",
+      "topic": "Authentication and JWT",
+      "publisher": "FastAPI (fastapi.tiangolo.com, source on GitHub)",
+      "license": "MIT",
+      "collections": [
+        "Programming & Backend",
+        "Software Engineering & DevOps"
+      ],
+      "parts": [
+        {
+          "url": "https://raw.githubusercontent.com/fastapi/fastapi/master/docs/en/docs/tutorial/security/oauth2-jwt.md",
+          "page": "https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/",
+          "kind": "md"
+        }
+      ]
+    },
+    {
+      "id": "machine-learning",
+      "file": "machine-learning-overview.md",
+      "title": "Machine Learning Fundamentals (Dive into Deep Learning, Ch. 1)",
+      "topic": "Machine learning fundamentals",
+      "publisher": "Dive into Deep Learning (d2l.ai)",
+      "license": "CC BY-SA 4.0",
+      "collections": [
+        "AI & Machine Learning"
+      ],
+      "parts": [
+        {
+          "url": "https://raw.githubusercontent.com/d2l-ai/d2l-en/master/chapter_introduction/index.md",
+          "page": "https://d2l.ai/chapter_introduction/index.html",
+          "kind": "md"
+        }
+      ]
+    },
+    {
+      "id": "nlp",
+      "file": "natural-language-processing-overview.md",
+      "title": "Natural Language Processing and Transformers (Hugging Face LLM Course, Ch. 1)",
+      "topic": "Natural language processing fundamentals",
+      "publisher": "Hugging Face LLM Course",
+      "license": "Apache-2.0",
+      "collections": [
+        "AI & Machine Learning"
+      ],
+      "parts": [
+        {
+          "url": "https://raw.githubusercontent.com/huggingface/course/main/chapters/en/chapter1/2.mdx",
+          "page": "https://huggingface.co/learn/llm-course/chapter1/2",
+          "kind": "md"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/huggingface/course/main/chapters/en/chapter1/4.mdx",
+          "page": "https://huggingface.co/learn/llm-course/chapter1/4",
+          "kind": "md"
+        }
+      ]
+    },
+    {
+      "id": "embeddings",
+      "file": "getting-started-with-text-embeddings.md",
+      "title": "Getting Started With Embeddings (Sentence Transformers)",
+      "topic": "Sentence Transformers and text embeddings",
+      "publisher": "Hugging Face Blog",
+      "license": "Apache-2.0 (huggingface/blog repository)",
+      "collections": [
+        "AI & Machine Learning",
+        "Semantic Search & RAG"
+      ],
+      "parts": [
+        {
+          "url": "https://raw.githubusercontent.com/huggingface/blog/main/getting-started-with-embeddings.md",
+          "page": "https://huggingface.co/blog/getting-started-with-embeddings",
+          "kind": "md"
+        }
+      ]
+    },
+    {
+      "id": "prompting",
+      "file": "prompt-engineering-and-llm-evaluation.md",
+      "title": "Prompt Engineering and LLM Evaluation",
+      "topic": "Prompt engineering and LLM evaluation",
+      "publisher": "Hugging Face (Transformers docs and Evaluation Guidebook)",
+      "license": "Apache-2.0 (Transformers docs); see huggingface/evaluation-guidebook",
+      "collections": [
+        "AI & Machine Learning"
+      ],
+      "parts": [
+        {
+          "url": "https://raw.githubusercontent.com/huggingface/transformers/main/docs/source/en/tasks/prompting.md",
+          "page": "https://huggingface.co/docs/transformers/tasks/prompting",
+          "kind": "md"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/huggingface/evaluation-guidebook/main/contents/automated-benchmarks/basics.md",
+          "page": "https://github.com/huggingface/evaluation-guidebook/blob/main/contents/automated-benchmarks/basics.md",
+          "kind": "md"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/huggingface/evaluation-guidebook/main/contents/human-evaluation/basics.md",
+          "page": "https://github.com/huggingface/evaluation-guidebook/blob/main/contents/human-evaluation/basics.md",
+          "kind": "md"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/huggingface/evaluation-guidebook/main/contents/model-as-a-judge/basics.md",
+          "page": "https://github.com/huggingface/evaluation-guidebook/blob/main/contents/model-as-a-judge/basics.md",
+          "kind": "md"
+        }
+      ]
+    },
+    {
+      "id": "vector-search",
+      "file": "vector-search-and-similarity.md",
+      "title": "Vector Search: Embeddings, Distance Metrics and ANN Indexes",
+      "topic": "Vector databases and similarity search",
+      "publisher": "Weaviate documentation",
+      "license": "BSD-3-Clause (weaviate/docs repository)",
+      "collections": [
+        "Semantic Search & RAG"
+      ],
+      "parts": [
+        {
+          "url": "https://raw.githubusercontent.com/weaviate/docs/main/docs/weaviate/concepts/search/vector-search.md",
+          "page": "https://docs.weaviate.io/weaviate/concepts/search/vector-search",
+          "kind": "md"
+        }
+      ]
+    },
+    {
+      "id": "rag",
+      "file": "retrieval-augmented-generation.md",
+      "title": "Retrieval and Retrieval-Augmented Generation (RAG)",
+      "topic": "Retrieval-augmented generation",
+      "publisher": "LangChain documentation (docs.langchain.com)",
+      "license": "MIT (langchain-ai/docs repository)",
+      "collections": [
+        "Semantic Search & RAG"
+      ],
+      "parts": [
+        {
+          "url": "https://raw.githubusercontent.com/langchain-ai/docs/main/src/oss/deepagents/retrieval.mdx",
+          "page": "https://docs.langchain.com/oss/python/deepagents/retrieval",
+          "kind": "md"
+        }
+      ]
+    },
+    {
+      "id": "semantic-search",
+      "file": "semantic-search-with-sentence-transformers.md",
+      "title": "Semantic Search (Sentence Transformers)",
+      "topic": "Semantic search versus keyword search",
+      "publisher": "Sentence Transformers documentation (UKPLab)",
+      "license": "Apache-2.0",
+      "collections": [
+        "Semantic Search & RAG"
+      ],
+      "parts": [
+        {
+          "url": "https://raw.githubusercontent.com/UKPLab/sentence-transformers/master/examples/sentence_transformer/applications/semantic-search/README.md",
+          "page": "https://sbert.net/examples/sentence_transformer/applications/semantic-search/README.html",
+          "kind": "md"
+        }
+      ]
+    },
+    {
+      "id": "hybrid-search",
+      "file": "hybrid-search-keyword-and-vector.md",
+      "title": "Hybrid Search: Combining Keyword (BM25) and Vector Search",
+      "topic": "Hybrid retrieval",
+      "publisher": "Weaviate documentation",
+      "license": "BSD-3-Clause (weaviate/docs repository)",
+      "collections": [
+        "Semantic Search & RAG"
+      ],
+      "parts": [
+        {
+          "url": "https://raw.githubusercontent.com/weaviate/docs/main/docs/weaviate/concepts/search/hybrid-search.md",
+          "page": "https://docs.weaviate.io/weaviate/concepts/search/hybrid-search",
+          "kind": "md"
+        }
+      ]
+    },
+    {
+      "id": "retrieve-rerank",
+      "file": "retrieve-and-rerank-with-cross-encoders.md",
+      "title": "Retrieve & Re-Rank: Bi-Encoders and Cross-Encoders",
+      "topic": "Cross-encoder reranking",
+      "publisher": "Sentence Transformers documentation (UKPLab)",
+      "license": "Apache-2.0",
+      "collections": [
+        "Semantic Search & RAG"
+      ],
+      "parts": [
+        {
+          "url": "https://raw.githubusercontent.com/UKPLab/sentence-transformers/master/examples/sentence_transformer/applications/retrieve_rerank/README.md",
+          "page": "https://sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html",
+          "kind": "md"
+        }
+      ]
+    },
+    {
+      "id": "ai-agents",
+      "file": "introduction-to-ai-agents.md",
+      "title": "Introduction to AI Agents (smolagents conceptual guide)",
+      "topic": "AI agent architecture and concepts",
+      "publisher": "Hugging Face smolagents documentation",
+      "license": "Apache-2.0",
+      "collections": [
+        "AI Agents"
+      ],
+      "parts": [
+        {
+          "url": "https://raw.githubusercontent.com/huggingface/smolagents/main/docs/source/en/conceptual_guides/intro_agents.md",
+          "page": "https://huggingface.co/docs/smolagents/conceptual_guides/intro_agents",
+          "kind": "md"
+        }
+      ]
+    },
+    {
+      "id": "langgraph",
+      "file": "langgraph-overview-workflows-and-agents.md",
+      "title": "LangGraph: Overview, Workflows and Agents",
+      "topic": "LangGraph documentation and agent workflows",
+      "publisher": "LangChain documentation (docs.langchain.com)",
+      "license": "MIT (langchain-ai/docs repository)",
+      "collections": [
+        "AI Agents"
+      ],
+      "parts": [
+        {
+          "url": "https://raw.githubusercontent.com/langchain-ai/docs/main/src/oss/langgraph/overview.mdx",
+          "page": "https://docs.langchain.com/oss/python/langgraph/overview",
+          "kind": "md"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/langchain-ai/docs/main/src/oss/langgraph/workflows-agents.mdx",
+          "page": "https://docs.langchain.com/oss/python/langgraph/workflows-agents",
+          "kind": "md"
+        }
+      ]
+    },
+    {
+      "id": "docker",
+      "file": "docker-containers-and-isolation.md",
+      "title": "Docker: What Is a Container, and How Docker Isolates Workloads",
+      "topic": "Docker and containerization",
+      "publisher": "Docker documentation (docs.docker.com)",
+      "license": "Apache-2.0 (docker/docs repository)",
+      "collections": [
+        "Software Engineering & DevOps"
+      ],
+      "parts": [
+        {
+          "url": "https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/",
+          "kind": "html",
+          "select": "//main[@id='main-content']"
+        },
+        {
+          "url": "https://docs.docker.com/engine/security.md",
+          "page": "https://docs.docker.com/engine/security/",
+          "kind": "md"
+        }
+      ]
+    },
+    {
+      "id": "git",
+      "file": "git-and-github-workflows.md",
+      "title": "Git and GitHub Workflows: Branching Workflows and GitHub Flow",
+      "topic": "Git and GitHub workflows",
+      "publisher": "Pro Git (git-scm.com) and GitHub Docs",
+      "license": "Pro Git: CC BY-NC-SA 3.0; GitHub Docs: CC BY 4.0",
+      "collections": [
+        "Software Engineering & DevOps"
+      ],
+      "parts": [
+        {
+          "url": "https://git-scm.com/book/en/v2/Git-Branching-Branching-Workflows",
+          "kind": "html",
+          "select": "//div[@id='main']"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/github/docs/main/content/get-started/using-github/github-flow.md",
+          "page": "https://docs.github.com/en/get-started/using-github/github-flow",
+          "kind": "md"
+        }
+      ]
+    },
+    {
+      "id": "software-testing",
+      "file": "software-testing-fundamentals.md",
+      "title": "Software Testing Fundamentals: Testing Overview and Unit Testing Best Practices",
+      "topic": "Software testing fundamentals",
+      "publisher": "Microsoft Learn (.NET documentation)",
+      "license": "CC BY 4.0",
+      "collections": [
+        "Software Engineering & DevOps"
+      ],
+      "parts": [
+        {
+          "url": "https://raw.githubusercontent.com/dotnet/docs/main/docs/core/testing/index.md",
+          "page": "https://learn.microsoft.com/en-us/dotnet/core/testing/",
+          "kind": "md"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/dotnet/docs/main/docs/core/testing/unit-testing-best-practices.md",
+          "page": "https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-best-practices",
+          "kind": "md"
+        }
+      ]
+    },
+    {
+      "id": "owasp-auth",
+      "file": "owasp-authentication-cheat-sheet.md",
+      "title": "OWASP Authentication Cheat Sheet",
+      "topic": "Authentication and JWT",
+      "publisher": "OWASP Cheat Sheet Series",
+      "license": "CC BY-SA 4.0",
+      "collections": [
+        "Software Engineering & DevOps"
+      ],
+      "parts": [
+        {
+          "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/master/cheatsheets/Authentication_Cheat_Sheet.md",
+          "page": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
+          "kind": "md"
+        }
+      ]
+    },
+    {
+      "id": "system-design",
+      "file": "system-design-primer.md",
+      "title": "The System Design Primer",
+      "topic": "System design fundamentals",
+      "publisher": "donnemartin/system-design-primer (GitHub)",
+      "license": "CC BY 4.0",
+      "collections": [
+        "Software Engineering & DevOps"
+      ],
+      "parts": [
+        {
+          "url": "https://raw.githubusercontent.com/donnemartin/system-design-primer/master/README.md",
+          "page": "https://github.com/donnemartin/system-design-primer",
+          "kind": "md"
+        }
+      ]
+    }
+  ]
+}

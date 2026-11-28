@@ -1,0 +1,535 @@
+<!DOCTYPE html><html lang="en" class="tri-next"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width"><link rel="icon" href="/learn/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" href="/learn/favicon-32x32.png" sizes="32x32"><link rel="icon" type="image/png" href="/learn/favicon-48x48.png" sizes="48x48"><link rel="icon" type="image/png" href="/learn/favicon-16x16.png" sizes="16x16"><link rel="apple-touch-icon" href="/learn/apple-touch-icon.png"><meta name="description" content="Learn what containers and images are, how a container differs from a virtual machine, and where images come from, using registries, repositories, tags, and the trusted content on Docker Hub." data-pagefind-meta="description[content]"><meta name="pagefind:breadcrumbs" content="Docker Learn / Guide" data-pagefind-meta="breadcrumbs[content]"><link rel="canonical" href="https://docs.docker.com/learn/content/what-is-a-container/"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://docs.docker.com/learn/content/what-is-a-container/#webpage","url":"https://docs.docker.com/learn/content/what-is-a-container/","name":"What is a container?","description":"Learn what containers and images are, how a container differs from a virtual machine, and where images come from, using registries, repositories, tags, and the trusted content on Docker Hub.","datePublished":"2026-10-21","dateModified":"2026-10-21","primaryImageOfPage":{"@id":"https://docs.docker.com/learn/content/what-is-a-container/#primaryimage"},"breadcrumb":{"@id":"https://docs.docker.com/learn/content/what-is-a-container/#breadcrumb"},"isPartOf":{"@id":"https://docs.docker.com/#website"},"inLanguage":"en-US"},{"@type":"ImageObject","@id":"https://docs.docker.com/learn/content/what-is-a-container/#primaryimage","url":"https://docs.docker.com/learn/og/what-is-a-container.png","contentUrl":"https://docs.docker.com/learn/og/what-is-a-container.png","width":1200,"height":630,"inLanguage":"en-US"},{"@type":"TechArticle","@id":"https://docs.docker.com/learn/content/what-is-a-container/#article","headline":"What is a container?","description":"Learn what containers and images are, how a container differs from a virtual machine, and where images come from, using registries, repositories, tags, and the trusted content on Docker Hub.","image":{"@id":"https://docs.docker.com/learn/content/what-is-a-container/#primaryimage"},"author":[{"@id":"https://docs.docker.com/learn/authors/michael-irwin/#person"}],"publisher":{"@id":"https://www.docker.com/#organization"},"isPartOf":{"@id":"https://docs.docker.com/learn/content/what-is-a-container/#webpage"},"mainEntityOfPage":{"@id":"https://docs.docker.com/learn/content/what-is-a-container/#webpage"},"datePublished":"2026-10-21","dateModified":"2026-10-21","inLanguage":"en-US","proficiencyLevel":"Beginner","about":[{"@type":"Thing","name":"Getting started"},{"@type":"Thing","name":"Images"},{"@type":"Thing","name":"Engine"}],"keywords":["Getting started","Images","Engine"]},{"@type":"Person","@id":"https://docs.docker.com/learn/authors/michael-irwin/#person","name":"Michael Irwin","url":"https://docs.docker.com/learn/authors/michael-irwin/","description":"Works on Docker's developer experience and education.","jobTitle":"Principal Engineer, Developer Success","worksFor":{"@id":"https://www.docker.com/#organization"},"sameAs":["https://www.docker.com/contributors/michael-irwin/","https://github.com/mikesir87"]},{"@type":"BreadcrumbList","@id":"https://docs.docker.com/learn/content/what-is-a-container/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://docs.docker.com/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://docs.docker.com/learn/"},{"@type":"ListItem","position":3,"name":"Content","item":"https://docs.docker.com/learn/content/"},{"@type":"ListItem","position":4,"name":"What is a container?"}]},{"@type":"Corporation","@id":"https://www.docker.com/#organization","name":"Docker","url":"https://www.docker.com/","sameAs":["https://x.com/docker","https://www.linkedin.com/company/docker","https://github.com/docker","https://www.instagram.com/dockerinc/","https://www.youtube.com/user/dockerrun","https://www.facebook.com/docker.run"],"logo":{"@type":"ImageObject","@id":"https://www.docker.com/#logo","url":"https://www.docker.com/app/uploads/2026/05/docker-mark-deep-blue.svg","contentUrl":"https://www.docker.com/app/uploads/2026/05/docker-mark-deep-blue.svg","caption":"Docker","inLanguage":"en-US"}},{"@type":"WebSite","@id":"https://docs.docker.com/#website","name":"Docker Docs","alternateName":"Docker Documentation","url":"https://docs.docker.com/","inLanguage":"en-US","publisher":{"@id":"https://www.docker.com/#organization"}}]}</script><link rel="alternate" type="application/rss+xml" title="Docker Learn" href="/learn/rss.xml"><meta property="og:site_name" content="Docker Learn"><meta property="og:type" content="website"><meta property="og:title" content="What is a container?"><meta property="og:description" content="Learn what containers and images are, how a container differs from a virtual machine, and where images come from, using registries, repositories, tags, and the trusted content on Docker Hub."><meta property="og:url" content="https://docs.docker.com/learn/content/what-is-a-container/"><meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="https://docs.docker.com/learn/og/what-is-a-container.png"><meta name="twitter:image" content="https://docs.docker.com/learn/og/what-is-a-container.png"><link rel="preload" href="/learn/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous"><script>// Run before paint, independently of Alpine. Storage can be unavailable in private contexts.
+(() => {
+  const root = document.documentElement;
+  const media = window.matchMedia("(prefers-color-scheme: dark)");
+  let preference;
+  try {
+    preference = localStorage.getItem("theme-preference");
+  } catch {}
+  if (!["light", "dark"].includes(preference)) preference = null;
+  function apply() {
+    const dark = preference === "dark" || (preference == null && media.matches);
+    root.classList.toggle("dark", dark);
+    root.classList.toggle("light", !dark);
+    root.dataset.themePreference = dark ? "dark" : "light";
+    document
+      .querySelector("[data-theme-toggle]")
+      ?.setAttribute("aria-label", `Switch to ${dark ? "light" : "dark"} mode`);
+  }
+  apply();
+  document.addEventListener("DOMContentLoaded", apply, { once: true });
+  media.addEventListener("change", apply);
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest("[data-theme-toggle]")) return;
+    preference = root.classList.contains("dark") ? "light" : "dark";
+    try {
+      localStorage.setItem("theme-preference", preference);
+    } catch {}
+    apply();
+  });
+})();
+</script><title>What is a container? | Docker Learn</title><script src="https://cdn.cookielaw.org/scripttemplates/otSDKStub.js" type="text/javascript" charset="UTF-8" data-domain-script="65425fb0-7b36-4317-9f10-7b3e08039af0"></script><script type="text/javascript">
+  function OptanonWrapper() {}
+</script><script>(function(){const containerId = "GTM-WL2QLG5";
+
+  (function (w, d, s, l, i) {
+    w[l] = w[l] || [];
+    w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+    var f = d.getElementsByTagName(s)[0],
+      j = d.createElement(s),
+      dl = l != "dataLayer" ? "&l=" + l : "";
+    j.async = true;
+    j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+    f.parentNode.insertBefore(j, f);
+  })(window, document, "script", "dataLayer", containerId);
+})();</script><script>(function(){const config = {"apiKey":"mrl_2nuEKUo5bzRv8GcDKeYjij4J4U--OLdN","endpoint":"https://marlin-2.docker.com","environment":"production"};
+
+  window.__marlinConfig = config;
+})();</script><script type="module" src="/learn/_astro/Analytics.astro_astro_type_script_index_0_lang.R8G96Ft6.js"></script><script>(function(){const siteId = 3169877;
+
+  (function (h, o, t, j, a, r) {
+    h.hj =
+      h.hj ||
+      function () {
+        (h.hj.q = h.hj.q || []).push(arguments);
+      };
+    h._hjSettings = { hjid: siteId, hjsv: 6 };
+    a = o.getElementsByTagName("head")[0];
+    r = o.createElement("script");
+    r.async = 1;
+    r.src = t + h._hjSettings.hjid + j + h._hjSettings.hjsv;
+    a.appendChild(r);
+  })(window, document, "https://static.hotjar.com/c/hotjar-", ".js?sv=");
+})();</script><link rel="stylesheet" href="/learn/_astro/_id_.BnklOnip.css"><link rel="stylesheet" href="/learn/_astro/BaseLayout.1NVqxQE4.css"></head><body><a class="skip-link" href="#main-content">Skip to content</a><header class="site-header" data-suite-shell="5"><div class="header-navigation"><a class="site-logo" href="/learn/" aria-label="Docker Learn home"><?xml version="1.0" encoding="UTF-8"?>
+<svg id="docker-learn-logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="#101010" viewBox="0 0 6431.89 757.79">
+  <path d="M1077.76,0c-75.81,0-137.27,61.46-137.27,137.27-.01-75.81-61.47-137.27-137.28-137.27h-173.98v110.51c0,84.77,68.72,153.49,153.49,153.49h86.97v82.26h-84.37c-131.59,0-238.28-106.66-238.28-238.25V0H223.46C100.04,0,0,100.03,0,223.43v307.8c0,123.4,100.04,223.43,223.46,223.43h561.87c123.42,0,223.46-100.03,223.46-223.43v-267.23h89.46c84.77,0,153.49-68.72,153.49-153.49V0h-173.98Z"/>
+  <path d="M2891.78,191.16c44.39,0,84.08,8.1,119.05,24.31,34.96,16.21,63.04,39.06,84.18,68.55,21.14,29.49,33.53,63.41,37.17,101.73l.07.9h-121.35l-.15-.66c-5.03-24.76-17.99-45.16-38.89-61.19-20.88-16.01-47.92-24.06-81.17-24.06-27.08,0-51.29,6.42-72.62,19.24l-4.24,2.65c-21.63,13.85-38.23,33.92-49.79,60.22-11.56,26.3-17.36,57.03-17.36,92.18s5.79,65.86,17.35,92.17l2.35,4.86c12.03,23.93,27.84,42.38,47.44,55.36l4.09,2.52c20.67,12.18,44.2,18.27,70.61,18.27,21.68,0,41.17-3.65,58.48-10.95,18.02-8.02,32.42-19.32,43.22-33.87h0c11.54-15.32,19.1-32.47,22.71-51.43l.12-.66h121.42l-.13.93c-5.09,36.83-18.21,71.1-39.32,102.77h0c-21.14,30.97-49.93,56.02-86.33,75.17-35.7,18.42-76.86,27.62-123.44,27.62-52.39,0-98.65-12.15-138.72-36.46h0c-39.34-24.32-69.57-57.47-90.69-99.46-21.11-42.71-31.66-91.31-31.66-145.75s10.91-104.14,32.76-146.85c22.57-43.45,54.26-77.34,95.05-101.65s87.41-36.46,139.81-36.46h-.02Z"/>
+  <path fill-rule="evenodd" d="M2298.29,187.75c53.11,0,100.45,11.78,141.97,35.35s73.94,57.09,97.24,100.54c23.3,42.72,34.94,92.05,34.94,147.97s-11.64,104.51-34.94,147.96h0c-23.31,42.72-55.73,75.88-97.23,99.45-41.52,23.57-88.86,35.35-141.97,35.35s-101.54-11.77-143.07-35.35c-41.51-23.57-73.93-56.72-97.23-99.44-22.57-42.72-33.85-92.06-33.86-147.97,0-55.91,11.28-105.25,33.86-147.97,23.3-43.45,55.72-76.97,97.23-100.54,41.52-23.57,89.21-35.35,143.07-35.35h-.01ZM2298.29,297.33c-29.63,0-55.97,7.3-79.05,21.9h-.02c-23.08,13.87-41.13,34.29-54.13,61.33-12.28,26.3-18.44,56.65-18.44,91.06s6.15,64.74,18.43,91.04c13,26.3,31.04,46.74,54.13,61.34l4.37,2.51c22.02,12.19,46.92,18.29,74.7,18.29,29.62,0,55.6-6.94,77.97-20.8,23.09-14.59,40.76-35.03,53.05-61.32v-.02c13.01-26.3,19.52-56.64,19.52-91.04s-6.51-64.75-19.51-91.05v-.02c-12.29-27.03-29.98-47.45-53.05-61.31l-.02-.02c-22.37-14.59-48.34-21.89-77.95-21.89h0Z"/>
+  <path fill-rule="evenodd" d="M3939.56,187.75c78.59,0,140.89,24.29,186.81,72.94,45.91,48.64,68.83,114.21,68.83,196.6,0,8.1-.37,16.57-1.1,25.4,0,8.84-.73,18.4-2.18,28.68l-.1.71h-392.57c1.53,26.51,7.16,49.6,16.9,69.29,11.55,23.34,28.48,41.2,50.83,53.6l4.23,2.12c21.43,10.26,46.38,15.41,74.88,15.41s53.46-5.85,73.63-17.51c20.17-12.39,34.94-29.5,44.3-51.37l.22-.51h122.55l-.35,1.09c-11.65,35.33-28.38,65.9-50.25,91.68-21.14,25.07-47.74,44.59-79.8,58.59h-.02c-32.06,13.27-68.83,19.89-110.29,19.89-53.12,0-99.73-11.78-139.81-35.36-39.34-23.58-69.94-56.74-91.79-99.46-21.84-43.45-32.75-93.88-32.75-151.25s10.54-105.96,31.65-147.95h0c21.85-42.72,52.09-75.51,90.7-98.36,39.35-22.84,84.5-34.25,135.45-34.25l.03.02ZM3939.56,285.21c-28.92,0-54.18,6.21-75.82,18.61h0c-20.91,11.67-37.13,28.45-48.67,50.34-9.31,18.81-14.6,40.06-15.91,63.77h275.7v-3.58c0-38.73-11.91-69.71-35.68-93.02h0c-23.77-24.04-56.93-36.11-99.6-36.11h-.02Z"/>
+  <path fill-rule="evenodd" d="M1959.72,738.94h-105.1v-49.28h-14.7c-2.85,3.22-5.83,6.36-8.96,9.4-18.24,17.71-40.85,31.36-67.81,40.94h0c-26.23,9.57-54.99,14.36-86.29,14.36-48.66,0-91.89-11.06-129.65-33.19l-3.64-2.17c-37.89-23.58-67.4-56.74-88.51-99.46-21.12-42.72-31.67-92.04-31.67-147.94s10.55-105.23,31.67-147.95c21.11-43.44,50.62-76.97,88.51-100.55,38.62-23.58,83.06-35.36,133.29-35.36,29.84,0,57.16,4.41,81.94,13.26,25.51,8.85,47.03,22.12,64.54,39.83.92.9,1.83,1.81,2.73,2.72h14.39V0h119.25v738.94h0ZM1695.36,297.3c-29.62,0-55.6,7.31-77.95,21.9h-.02c-22.36,13.86-40.04,34.29-53.05,61.34-12.27,26.3-18.43,56.65-18.43,91.06s6.15,64.74,18.43,91.04c13,26.3,30.69,46.74,53.05,61.34,22.36,13.86,48.34,20.8,77.97,20.8,27.1,0,51.31-6.1,72.66-18.28l4.23-2.52c22.36-14.59,39.67-35.03,51.96-61.32,12.28-26.3,18.43-56.65,18.43-91.06s-6.15-64.76-18.43-91.06c-12.28-27.04-29.61-47.47-51.96-61.32h-.02c-22.36-14.6-47.98-21.91-76.87-21.91h0Z"/>
+  <path d="M3311.75,0v393.68h69.56l166.36-190.25.25-.28h147l-1.17,1.36-208.52,242.11,209.5,292.32h-143.59l-.26-.35-169.63-234.24h-69.51v234.58h-118.17V0h118.18Z"/>
+  <path d="M4368.07,242.9h14.58c7.22-9.7,15.82-17.93,26.2-24.23h.02c9.55-5.58,22.34-9.43,35.98-11.89,13.64-2.46,28.19-3.54,41.3-3.54l98.64-.09v106.27h-111.9c-20.95,0-38.22,4.02-51.86,12-13.63,7.98-23.68,19.59-30.15,34.86-6.47,15.29-9.73,34.26-9.73,56.95v325.71h-118.17V203.15h105.09v39.75h0Z"/>
+  <g id="learn-badge">
+    <path d="M5276.44 580.49L5104.62 580.49L5104.62 329.51L5142.25 329.51L5142.25 546.06L5276.44 546.06L5276.44 580.49ZM5483.76 580.49L5310.88 580.49L5310.88 329.51L5483.76 329.51L5483.76 363.94L5348.51 363.94L5348.51 439.20L5468.14 439.20L5468.14 473.28L5348.51 473.28L5348.51 546.06L5483.76 546.06L5483.76 580.49ZM5542.34 580.49L5501.86 580.49L5596.65 329.51L5645.28 329.51L5739.72 580.49L5699.24 580.49L5680.78 530.08L5560.80 530.08L5542.34 580.49ZM5620.79 365.36L5573.22 496.36L5668.36 496.36L5620.79 365.36ZM5809.30 580.49L5771.66 580.49L5771.66 329.51L5868.22 329.51Q5888.46 329.51 5905.14 333.59Q5921.83 337.67 5934.26 346.72Q5946.68 355.78 5953.43 371.04Q5960.17 386.31 5960.17 408.67L5960.17 408.67Q5960.17 428.91 5953.07 443.46Q5945.97 458.02 5933.55 467.60Q5921.12 477.19 5905.50 482.16L5905.50 482.16L5959.10 580.49L5917.57 580.49L5867.87 488.19L5809.30 488.19L5809.30 580.49ZM5809.30 363.94L5809.30 454.47L5860.41 454.47Q5873.19 454.47 5884.38 452.51Q5895.56 450.56 5904.08 445.41Q5912.60 440.27 5917.39 431.21Q5922.18 422.16 5922.18 407.96L5922.18 407.96Q5922.54 391.63 5915.97 381.87Q5909.40 372.11 5896.63 368.02Q5883.84 363.94 5865.74 363.94L5865.74 363.94L5809.30 363.94ZM6046.44 580.49L6008.81 580.49L6008.81 329.51L6052.47 329.51L6178.49 525.47L6178.49 329.51L6215.77 329.51L6215.77 580.49L6173.17 580.49L6046.44 385.60L6046.44 580.49Z"/>
+    <rect x="4912" y="211.05" width="1496.39" height="509.22" rx="148.06" fill="none" stroke="#101010" stroke-width="47"/>
+  </g>
+</svg>
+</a><nav class="desktop-nav" aria-label="Main navigation"><a href="/learn/paths/">Learning paths</a><a href="/learn/content/" aria-current="true">All guides</a></nav></div><div class="header-actions"><a class="docs-link" href="https://docs.docker.com/">Docs</a><button type="button" class="search-trigger" id="suite-search-trigger" aria-haspopup="dialog" aria-controls="learn-search" aria-keyshortcuts="Control+K Meta+K"><span class="ui-icon" aria-hidden="true"><!-- @license lucide-static v1.26.0 - ISC -->
+<svg
+  class="lucide lucide-search"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" />
+</svg>
+</span><span>Search or ask</span><kbd>⌘ K</kbd></button><button type="button" class="theme-toggle" data-theme-toggle aria-label="Change color theme"><span class="theme-icon-sun"><span class="ui-icon" aria-hidden="true"><!-- @license lucide-static v1.26.0 - ISC -->
+<svg
+  class="lucide lucide-sun"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" />
+</svg>
+</span></span><span class="theme-icon-moon"><span class="ui-icon" aria-hidden="true"><!-- @license lucide-static v1.26.0 - ISC -->
+<svg
+  class="lucide lucide-moon"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+</svg>
+</span></span></button></div><details class="mobile-nav"><summary aria-label="Main menu"><span class="ui-icon" aria-hidden="true"><!-- @license lucide-static v1.26.0 - ISC -->
+<svg
+  class="lucide lucide-menu"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" />
+</svg>
+</span></summary><nav aria-label="Mobile navigation"><div class="mobile-learn-nav"><a href="/learn/paths/">Learning paths</a><a href="/learn/content/" aria-current="true">All guides</a></div><a class="docs-link" href="https://docs.docker.com/">Docs</a></nav></details></header><dialog id="learn-search" class="learn-search" aria-label="Search or ask Docker" data-search-built="true" data-merge-docs="true"><div class="learn-search__heading"><label class="visually-hidden" for="learn-search-input">Search Docker Learn</label><span class="ui-icon" aria-hidden="true"><!-- @license lucide-static v1.26.0 - ISC -->
+<svg
+  class="lucide lucide-search"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" />
+</svg>
+</span><input id="learn-search-input" type="search" placeholder="Search Docker Learn…" autocomplete="off"><button type="button" class="search-close" aria-label="Close search"><span class="ui-icon" aria-hidden="true"><!-- @license lucide-static v1.26.0 - ISC -->
+<svg
+  class="lucide lucide-x"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+</span></button></div><button type="button" class="search-ask" data-gordon-trigger aria-haspopup="dialog" aria-controls="gordon-panel"><span class="ui-icon" aria-hidden="true"><!-- @license lucide-static v1.26.0 - ISC -->
+<svg
+  class="lucide lucide-sparkles"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" />
+</svg>
+</span><span><strong>Ask Docker</strong><small data-ask-description>Get help with your Docker questions</small></span><span aria-hidden="true">↗</span></button><p class="search-status" role="status" aria-live="polite">Search learning paths, guides, and videos.</p><ol class="search-results" aria-label="Search results"></ol><div class="learn-search__footer">Docker Learn <span>Esc to close</span></div></dialog><script type="module" src="/learn/_astro/LearnSearch.astro_astro_type_script_index_0_lang.BYU0cn1h.js"></script><style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(function(){let e=`data-gordon-open`;var t=t=>{let n=document.documentElement,r,i=()=>r??=t(),a=async()=>{await(await i())()};if(n.hasAttribute(e)){a();return}let o=new MutationObserver(()=>{n.hasAttribute(e)&&(o.disconnect(),a())});o.observe(n,{attributes:!0,attributeFilter:[e]});let s=document.querySelector(`[data-gordon-trigger]`);for(let e of[`pointerenter`,`focus`,`touchstart`])s?.addEventListener(e,()=>void i(),{once:!0})};(self.Astro||(self.Astro={})).gordon=t,window.dispatchEvent(new Event(`astro:gordon`))})();</script><script>(function(){function e(t){"@babel/helpers - typeof";return e=typeof Symbol==`function`&&typeof Symbol.iterator==`symbol`?function(e){return typeof e}:function(e){return e&&typeof Symbol==`function`&&e.constructor===Symbol&&e!==Symbol.prototype?`symbol`:typeof e},e(t)}function t(t,n){if(e(t)!=`object`||!t)return t;var r=t[Symbol.toPrimitive];if(r!==void 0){var i=r.call(t,n||`default`);if(e(i)!=`object`)return i;throw TypeError(`@@toPrimitive must return a primitive value.`)}return(n===`string`?String:Number)(t)}function n(n){var r=t(n,`string`);return e(r)==`symbol`?r:r+``}function r(e,t,r){return(t=n(t))in e?Object.defineProperty(e,t,{value:r,enumerable:!0,configurable:!0,writable:!0}):e[t]=r,e}let i=/* @__PURE__ */ new Set([`__proto__`,`constructor`,`prototype`]);{let e={0:e=>a(e),1:e=>n(e),2:e=>new RegExp(e),3:e=>new Date(e),4:e=>new Map(n(e)),5:e=>new Set(n(e)),6:e=>BigInt(e),7:e=>new URL(e),8:e=>new Uint8Array(e),9:e=>new Uint16Array(e),10:e=>new Uint32Array(e),11:e=>1/0*e},t=t=>{let[n,r]=t;return n in e?e[n](r):void 0},n=e=>e.map(t),a=e=>typeof e!=`object`||!e?e:Object.fromEntries(Object.entries(e).map(([e,n])=>[e,t(n)]));class o extends HTMLElement{constructor(...e){super(...e),r(this,`Component`,void 0),r(this,`hydrator`,void 0),r(this,`hydrate`,async()=>{var e;if(!this.hydrator||!this.isConnected)return;let t=(e=this.parentElement)==null?void 0:e.closest(`astro-island[ssr]`);if(t){t.addEventListener(`astro:hydrate`,this.hydrate,{once:!0});return}let n=this.querySelectorAll(`astro-slot`),r={},i=this.querySelectorAll(`template[data-astro-template]`);for(let e of i){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`data-astro-template`)||`default`]=e.innerHTML,e.remove())}for(let e of n){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`name`)||`default`]=e.innerHTML)}let o;try{o=this.hasAttribute(`props`)?a(JSON.parse(this.getAttribute(`props`))):{}}catch(e){let t=this.getAttribute(`component-url`)||`<unknown>`,n=this.getAttribute(`component-export`);throw n&&(t+=` (export ${n})`),console.error(`[hydrate] Error parsing props for component ${t}`,this.getAttribute(`props`),e),e}await this.hydrator(this)(this.Component,o,r,{client:this.getAttribute(`client`)}),this.removeAttribute(`ssr`),this.dispatchEvent(new CustomEvent(`astro:hydrate`))}),r(this,`unmount`,()=>{this.isConnected||this.dispatchEvent(new CustomEvent(`astro:unmount`))})}disconnectedCallback(){document.removeEventListener(`astro:after-swap`,this.unmount),document.addEventListener(`astro:after-swap`,this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute(`await-children`)||document.readyState===`interactive`||document.readyState===`complete`)this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener(`DOMContentLoaded`,e),t.disconnect(),this.childrenConnectedCallback()},t=new MutationObserver(()=>{var t;((t=this.lastChild)==null?void 0:t.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue===`astro:end`&&(this.lastChild.remove(),e())});t.observe(this,{childList:!0}),document.addEventListener(`DOMContentLoaded`,e)}}async childrenConnectedCallback(){let e=this.getAttribute(`before-hydration-url`);e&&await import(e),this.start()}getRetryImportUrl(e){let t=new URL(e,document.baseURI);return t.searchParams.set(`astro-retry`,Date.now().toString()),t.toString()}async importWithRetry(e){try{return await import(e)}catch(t){return await new Promise(e=>setTimeout(e,1e3)),import(this.getRetryImportUrl(e))}}handleHydrationError(e){let t=this.getAttribute(`component-url`),n=new CustomEvent(`astro:hydration-error`,{cancelable:!0,bubbles:!0,composed:!0,detail:{error:e,componentUrl:t}});this.dispatchEvent(n)&&console.error(`[astro-island] Error hydrating ${t}`,e)}async start(){let e=JSON.parse(this.getAttribute(`opts`)),t=this.getAttribute(`client`);if(Astro[t]===void 0)window.addEventListener(`astro:${t}`,()=>this.start(),{once:!0});else try{await Astro[t](async()=>{let e=this.getAttribute(`renderer-url`);try{let[t,{default:n}]=await Promise.all([this.importWithRetry(this.getAttribute(`component-url`)),e?this.importWithRetry(e):Promise.resolve({default:()=>()=>{}})]),r=this.getAttribute(`component-export`)||`default`;if(r.includes(`.`)){this.Component=t;for(let e of r.split(`.`)){if(i.has(e)||!this.Component||typeof this.Component!=`object`&&typeof this.Component!=`function`||!Object.hasOwn(this.Component,e))throw Error(`Invalid component export path: ${r}`);this.Component=this.Component[e]}}else{if(i.has(r))throw Error(`Invalid component export path: ${r}`);this.Component=t[r]}return this.hydrator=n,this.hydrate}catch(e){return this.handleHydrationError(e),()=>{}}},e,this)}catch(e){this.handleHydrationError(e)}}attributeChangedCallback(){this.hydrate()}}r(o,`observedAttributes`,[`props`]),customElements.get(`astro-island`)||customElements.define(`astro-island`,o)}})();</script><astro-island uid="1aPmmk" prefix="r4" component-url="/learn/_astro/GordonIsland.viBEZJn3.js" component-export="default" renderer-url="/learn/_astro/client.DgSA1Huc.js" props="{&quot;baseUrl&quot;:[0,&quot;https://ai-backend-service.docker.com&quot;]}" ssr client="gordon" opts="{&quot;name&quot;:&quot;GordonIsland&quot;,&quot;value&quot;:true}"></astro-island><main id="main-content" class="learn-shell shell" data-pagefind-body><div class="page-columns"><div class="page-columns__main"><nav class="page-eyebrow" aria-label="Breadcrumbs" data-pagefind-ignore><a href="https://docs.docker.com/">Home</a><span aria-hidden="true">/</span><a href="/learn/">Learn</a><span aria-hidden="true">/</span><a href="/learn/content/">Content</a><span aria-hidden="true">/</span><span aria-current="page">What is a container?</span></nav><header class="resource-header"><span class="type-label">Guide</span><h1>What is a container?</h1><p class="byline"><span class="byline__label">By</span><a href="/learn/authors/michael-irwin/">Michael Irwin</a><span class="byline__badge">Docker</span></p><ul class="resource-facts"><li>Beginner</li><li>12 min</li><li>Published <time datetime="2026-10-21T00:00:00.000Z">Oct 21, 2026</time></li><li>Verified <time datetime="2026-10-21T00:00:00.000Z">Oct 21, 2026</time></li></ul></header><div class="lead-row"><section class="objectives" aria-labelledby="objectives-heading"><h2 id="objectives-heading">What you'll learn</h2><ul><li>Explain the problem containers solve, and what a container is</li><li>Tell a container apart from a virtual machine</li><li>Describe an image as an immutable, layered package a container starts from</li><li>Read an image name such as <code>docker.io/library/node:22-slim</code> as a registry, a repository, and a tag</li><li>Recognize Docker Official Images, Docker Hardened Images, and Verified Publisher images on Docker Hub</li></ul></section></div><div class="inline-sim" data-inline-sim-region><div class="inline-sim__bar"><p class="inline-sim__note">The terminals below are simulated. Nothing runs on your machine, and each one starts from the state the guide has reached at that point.</p><button type="button" class="inline-sim__reset" data-inline-reset disabled>Reset</button></div></div><script>(function(){let e=(e,t)=>{let n=async()=>{await(await e())()},r=typeof t.value==`object`?t.value:void 0,i={timeout:r==null?void 0:r.timeout};`requestIdleCallback`in window?window.requestIdleCallback(n,i):setTimeout(n,i.timeout||200)};(self.Astro||(self.Astro={})).idle=e,window.dispatchEvent(new Event(`astro:idle`))})();</script><astro-island uid="2mbOh3" prefix="r5" component-url="/learn/_astro/InlineTerminalsIsland.0c_loIzG.js" component-export="default" renderer-url="/learn/_astro/client.DgSA1Huc.js" props="{&quot;sessions&quot;:[0,{}]}" ssr client="idle" opts="{&quot;name&quot;:&quot;InlineTerminalsIsland&quot;,&quot;value&quot;:true}"></astro-island><div class="prose"><p>Say you join a team that builds a to-do app. It has a Node.js backend, a React
+frontend, and a database. Before you can work on it, you need the right version
+of Node.js, the right database, and every library the app depends on.</p>
+<p>Then the questions start. Is your Node.js the same version as your teammates’?
+As the CI server’s? As production’s? What happens to the other project on your
+laptop that needs an older Node.js? Each difference is a chance for the app to
+work on one machine and fail on another.</p>
+<p>Containers fix this by packaging an app together with everything it needs to
+run, so it runs the same way on every machine that has Docker. This guide
+explains what a container is, what an image is, and where images come from. It
+doesn’t ask you to run anything; when you’re ready to, the
+<a href="#next">next guide</a> has you run the to-do app yourself.</p>
+<h2 id="what-a-container-is">What a container is</h2>
+<figure class="video-embed"><div class="video-embed__player"><a class="video-embed__facade" href="https://www.youtube.com/watch?v=W1kWqFkiu7k" data-video-id="W1kWqFkiu7k" data-video-title="What is a container?"><img class="video-embed__thumb" src="https://i.ytimg.com/vi/W1kWqFkiu7k/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="video-embed__play" aria-hidden="true"></span><span class="video-embed__label"><span class="video-embed__kicker">Watch</span> What is a container?</span></a></div><p>Prefer to watch? This short video covers the same idea. It predates this guide
+and finishes by running a different sample app from Docker Desktop’s dashboard.</p></figure>
+<p>A <strong>container</strong> is an ordinary process on your computer, such as a Node.js
+server, that runs in isolation. It gets:</p>
+<ul>
+<li><strong>Its own filesystem.</strong> The container sees only the files it was started
+with: its own operating system files, its own Node.js, its own libraries. It
+can’t see your files, and your other projects can’t see its files.</li>
+<li><strong>Its own view of the system.</strong> It sees its own processes, its own network
+interfaces, and its own hostname, not the rest of your machine’s.</li>
+<li><strong>Limits you can set.</strong> You can cap how much memory and CPU it uses.</li>
+</ul>
+<p>Because everything the app needs is inside, a container doesn’t depend on what
+is installed on your machine. Your to-do app’s backend can run on Node.js 22 in
+one container while another project runs on an older Node.js in another, and
+neither knows the other exists. Delete a container and nothing else on your
+machine changes.</p>
+<p>You’ll usually run one container for each part of an app: one for the backend,
+one for the database. Each is started, stopped, and replaced on its own.</p>
+<h3 id="containers-versus-virtual-machines">Containers versus virtual machines</h3>
+<p>A <strong>virtual machine</strong> (VM) also isolates software, but it does so by pretending
+to be a whole computer. Every VM boots its own complete operating system,
+including its own kernel, the core of the operating system that talks to the
+hardware.</p>
+<p>A container doesn’t. It’s still a process, so every container on a machine
+shares that machine’s kernel. There is no operating system to boot, which is why
+a container starts in about a second and why one machine can run many of them.</p>
+<svg role="img" aria-labelledby="ctr-vm-title ctr-vm-desc" viewBox="0 0 680 262" style="width:100%;max-width:44rem;height:auto;display:block;margin:1.75rem auto">
+  <title id="ctr-vm-title">Virtual machines compared with containers</title>
+  <desc id="ctr-vm-desc">On the left, three virtual machines run on a hypervisor. Each one carries its own app, its own libraries, and its own guest operating system with its own kernel. On the right, three containers run on a single host operating system kernel that they all share. Each container carries only its app and the files that app needs.</desc>
+  <defs>
+    <pattern id="ctr-vm-grid" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="var(--line)" opacity="0.55" />
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="680" height="262" fill="var(--paper)" />
+  <rect x="0" y="0" width="680" height="262" fill="url(#ctr-vm-grid)" />
+  <!-- virtual machines -->
+  <rect x="14" y="14" width="318" height="234" fill="none" stroke="var(--line)" stroke-width="1.25" stroke-dasharray="5 4" />
+  <text x="26" y="32" font-family="var(--font-mono)" font-size="9.5" letter-spacing="0.1em" fill="var(--muted)">VIRTUAL MACHINES</text>
+  <rect x="26" y="44" width="92" height="132" rx="4" fill="var(--paper)" stroke="var(--line)" stroke-width="1.25" />
+  <text x="72" y="64" font-family="var(--font-sans)" font-weight="700" font-size="12" fill="var(--ink)" text-anchor="middle">App A</text>
+  <text x="72" y="82" font-family="var(--font-sans)" font-size="10" fill="var(--ink-soft)" text-anchor="middle">libraries</text>
+  <rect x="34" y="94" width="76" height="72" rx="4" fill="var(--panel)" stroke="var(--line)" stroke-width="1" />
+  <text x="72" y="124" font-family="var(--font-sans)" font-size="10" fill="var(--ink-soft)" text-anchor="middle">guest OS</text>
+  <text x="72" y="140" font-family="var(--font-sans)" font-size="10" fill="var(--ink-soft)" text-anchor="middle">+ kernel</text>
+  <rect x="127" y="44" width="92" height="132" rx="4" fill="var(--paper)" stroke="var(--line)" stroke-width="1.25" />
+  <text x="173" y="64" font-family="var(--font-sans)" font-weight="700" font-size="12" fill="var(--ink)" text-anchor="middle">App B</text>
+  <text x="173" y="82" font-family="var(--font-sans)" font-size="10" fill="var(--ink-soft)" text-anchor="middle">libraries</text>
+  <rect x="135" y="94" width="76" height="72" rx="4" fill="var(--panel)" stroke="var(--line)" stroke-width="1" />
+  <text x="173" y="124" font-family="var(--font-sans)" font-size="10" fill="var(--ink-soft)" text-anchor="middle">guest OS</text>
+  <text x="173" y="140" font-family="var(--font-sans)" font-size="10" fill="var(--ink-soft)" text-anchor="middle">+ kernel</text>
+  <rect x="228" y="44" width="92" height="132" rx="4" fill="var(--paper)" stroke="var(--line)" stroke-width="1.25" />
+  <text x="274" y="64" font-family="var(--font-sans)" font-weight="700" font-size="12" fill="var(--ink)" text-anchor="middle">App C</text>
+  <text x="274" y="82" font-family="var(--font-sans)" font-size="10" fill="var(--ink-soft)" text-anchor="middle">libraries</text>
+  <rect x="236" y="94" width="76" height="72" rx="4" fill="var(--panel)" stroke="var(--line)" stroke-width="1" />
+  <text x="274" y="124" font-family="var(--font-sans)" font-size="10" fill="var(--ink-soft)" text-anchor="middle">guest OS</text>
+  <text x="274" y="140" font-family="var(--font-sans)" font-size="10" fill="var(--ink-soft)" text-anchor="middle">+ kernel</text>
+  <rect x="26" y="184" width="294" height="24" rx="4" fill="var(--paper)" stroke="var(--line)" stroke-width="1.25" />
+  <text x="173" y="200" font-family="var(--font-sans)" font-size="10.5" fill="var(--ink-soft)" text-anchor="middle">Hypervisor</text>
+  <rect x="26" y="214" width="294" height="24" rx="4" fill="var(--panel)" stroke="var(--line)" stroke-width="1.25" />
+  <text x="173" y="230" font-family="var(--font-sans)" font-size="10.5" fill="var(--ink-soft)" text-anchor="middle">Hardware</text>
+  <!-- containers -->
+  <rect x="348" y="14" width="318" height="234" fill="none" stroke="var(--line)" stroke-width="1.25" stroke-dasharray="5 4" />
+  <text x="360" y="32" font-family="var(--font-mono)" font-size="9.5" letter-spacing="0.1em" fill="var(--muted)">CONTAINERS</text>
+  <rect x="360" y="112" width="92" height="64" rx="4" fill="var(--paper)" stroke="var(--line)" stroke-width="1.25" />
+  <text x="406" y="138" font-family="var(--font-sans)" font-weight="700" font-size="12" fill="var(--ink)" text-anchor="middle">App A</text>
+  <text x="406" y="156" font-family="var(--font-sans)" font-size="10" fill="var(--ink-soft)" text-anchor="middle">+ its files</text>
+  <rect x="461" y="112" width="92" height="64" rx="4" fill="var(--paper)" stroke="var(--line)" stroke-width="1.25" />
+  <text x="507" y="138" font-family="var(--font-sans)" font-weight="700" font-size="12" fill="var(--ink)" text-anchor="middle">App B</text>
+  <text x="507" y="156" font-family="var(--font-sans)" font-size="10" fill="var(--ink-soft)" text-anchor="middle">+ its files</text>
+  <rect x="562" y="112" width="92" height="64" rx="4" fill="var(--paper)" stroke="var(--line)" stroke-width="1.25" />
+  <text x="608" y="138" font-family="var(--font-sans)" font-weight="700" font-size="12" fill="var(--ink)" text-anchor="middle">App C</text>
+  <text x="608" y="156" font-family="var(--font-sans)" font-size="10" fill="var(--ink-soft)" text-anchor="middle">+ its files</text>
+  <rect x="360" y="184" width="294" height="24" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2" />
+  <text x="507" y="200" font-family="var(--font-sans)" font-weight="700" font-size="10.5" fill="var(--ink)" text-anchor="middle">Host OS kernel, shared by every container</text>
+  <rect x="360" y="214" width="294" height="24" rx="4" fill="var(--panel)" stroke="var(--line)" stroke-width="1.25" />
+  <text x="507" y="230" font-family="var(--font-sans)" font-size="10.5" fill="var(--ink-soft)" text-anchor="middle">Hardware</text>
+  <text x="507" y="72" font-family="var(--font-sans)" font-size="10" fill="var(--muted)" text-anchor="middle">No guest OS to boot,</text>
+  <text x="507" y="88" font-family="var(--font-sans)" font-size="10" fill="var(--muted)" text-anchor="middle">so each one is smaller and starts faster</text>
+</svg>
+<p>The trade-off is that a VM’s isolation is stronger: containers that share a
+kernel are separated by that kernel, while VMs are separated by the hardware
+boundary the hypervisor creates.</p>
+<p>In practice, you’ll often use both. Cloud servers are usually VMs that run many
+containers each. And on macOS and Windows, Docker Desktop runs your Linux
+containers inside a small Linux VM that it manages for you, because Linux
+containers need a Linux kernel to share.</p>
+<h2 id="what-an-image-is">What an image is</h2>
+<figure class="video-embed"><div class="video-embed__player"><a class="video-embed__facade" href="https://www.youtube.com/watch?v=NyvT9REqLe4" data-video-id="NyvT9REqLe4" data-video-title="What is an image?"><img class="video-embed__thumb" src="https://i.ytimg.com/vi/NyvT9REqLe4/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="video-embed__play" aria-hidden="true"></span><span class="video-embed__label"><span class="video-embed__kicker">Watch</span> What is an image?</span></a></div><p>Prefer to watch? This video explains images and their layers. It predates this
+guide and explores an image in Docker Desktop’s Images view.</p></figure>
+<p>If a container is an isolated process with its own filesystem, where do those
+files come from? From an <strong>image</strong>.</p>
+<p>An image is a package of everything a container needs to start: the operating
+system files, the language runtime, the app’s dependencies and code, and
+settings such as which command to run. An image for the to-do app holds
+Node.js, the app’s <code>node_modules</code>, and its source, and says “run
+<code>node src/index.js</code>.”</p>
+<p>Two properties make images useful:</p>
+<ul>
+<li><strong>Images are immutable.</strong> Once built, an image never changes. Ten containers
+started from the same image start from exactly the same files, today or next
+month. To change an image, you build a new one.</li>
+<li><strong>Images are made of layers.</strong> Each layer is a set of file changes: add these
+files, change those. A Node.js image is a Debian base layer plus a few layers
+that add Node.js. An image for your app starts from that and adds layers with
+your dependencies and code, so you never package Node.js yourself.</li>
+</ul>
+<p>When a container starts, it uses the image’s layers as they are and adds one
+thin <strong>writable layer</strong> of its own on top. Anything the running app writes,
+such as a new to-do in its database, goes into that writable layer, never into
+the image.</p>
+<svg role="img" aria-labelledby="img-layers-title img-layers-desc" viewBox="0 0 680 250" style="width:100%;max-width:44rem;height:auto;display:block;margin:1.75rem auto">
+  <title id="img-layers-title">One image, two containers</title>
+  <desc id="img-layers-desc">On the left, a read-only image made of four stacked layers: a Debian base, the Node.js runtime, the app's dependencies, and the app's code with its default command. On the right, two containers both start from that image. Each container uses the image's layers unchanged and adds its own writable layer on top, where anything it writes goes.</desc>
+  <defs>
+    <pattern id="img-layers-grid" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="var(--line)" opacity="0.55" />
+    </pattern>
+    <marker id="img-layers-head" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0.5 L7.5 4 L0 7.5 z" fill="var(--muted)" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="680" height="250" fill="var(--paper)" />
+  <rect x="0" y="0" width="680" height="250" fill="url(#img-layers-grid)" />
+  <!-- image -->
+  <rect x="14" y="14" width="290" height="222" fill="none" stroke="var(--line)" stroke-width="1.25" stroke-dasharray="5 4" />
+  <text x="26" y="32" font-family="var(--font-mono)" font-size="9.5" letter-spacing="0.1em" fill="var(--muted)">IMAGE · todo-app · READ-ONLY</text>
+  <rect x="26" y="52" width="266" height="34" rx="4" fill="var(--paper)" stroke="var(--line)" stroke-width="1.25" />
+  <text x="40" y="73" font-family="var(--font-sans)" font-size="11" fill="var(--ink)">App code + run node src/index.js</text>
+  <rect x="26" y="94" width="266" height="34" rx="4" fill="var(--paper)" stroke="var(--line)" stroke-width="1.25" />
+  <text x="40" y="115" font-family="var(--font-sans)" font-size="11" fill="var(--ink)">App dependencies (node_modules)</text>
+  <rect x="26" y="136" width="266" height="34" rx="4" fill="var(--paper)" stroke="var(--line)" stroke-width="1.25" />
+  <text x="40" y="157" font-family="var(--font-sans)" font-size="11" fill="var(--ink)">Node.js runtime</text>
+  <rect x="26" y="178" width="266" height="34" rx="4" fill="var(--paper)" stroke="var(--line)" stroke-width="1.25" />
+  <text x="40" y="199" font-family="var(--font-sans)" font-size="11" fill="var(--ink)">Debian base files</text>
+  <text x="159" y="228" font-family="var(--font-sans)" font-size="10" fill="var(--muted)" text-anchor="middle">Layers are stacked, bottom to top</text>
+  <!-- containers -->
+  <rect x="384" y="14" width="282" height="104" fill="none" stroke="var(--line)" stroke-width="1.25" stroke-dasharray="5 4" />
+  <text x="396" y="32" font-family="var(--font-mono)" font-size="9.5" letter-spacing="0.1em" fill="var(--muted)">CONTAINER 1</text>
+  <rect x="396" y="42" width="258" height="30" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2" />
+  <text x="410" y="61" font-family="var(--font-sans)" font-weight="700" font-size="11" fill="var(--ink)">Its own writable layer</text>
+  <rect x="396" y="80" width="258" height="26" rx="4" fill="var(--panel)" stroke="var(--line)" stroke-width="1" />
+  <text x="410" y="97" font-family="var(--font-sans)" font-size="10.5" fill="var(--ink-soft)">The image's layers, unchanged</text>
+  <rect x="384" y="132" width="282" height="104" fill="none" stroke="var(--line)" stroke-width="1.25" stroke-dasharray="5 4" />
+  <text x="396" y="150" font-family="var(--font-mono)" font-size="9.5" letter-spacing="0.1em" fill="var(--muted)">CONTAINER 2</text>
+  <rect x="396" y="160" width="258" height="30" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2" />
+  <text x="410" y="179" font-family="var(--font-sans)" font-weight="700" font-size="11" fill="var(--ink)">Its own writable layer</text>
+  <rect x="396" y="198" width="258" height="26" rx="4" fill="var(--panel)" stroke="var(--line)" stroke-width="1" />
+  <text x="410" y="215" font-family="var(--font-sans)" font-size="10.5" fill="var(--ink-soft)">The image's layers, unchanged</text>
+  <!-- connections -->
+  <text x="344" y="100" font-family="var(--font-mono)" font-size="9" fill="var(--muted)" text-anchor="middle">starts from</text>
+  <line x1="306" y1="110" x2="383" y2="93" stroke="var(--muted)" stroke-width="1.25" stroke-dasharray="4 3" marker-end="url(#img-layers-head)" />
+  <line x1="306" y1="132" x2="383" y2="211" stroke="var(--muted)" stroke-width="1.25" stroke-dasharray="4 3" marker-end="url(#img-layers-head)" />
+</svg>
+<p>This explains two things you’ll run into early:</p>
+<ul>
+<li><strong>One image, many containers.</strong> Containers don’t copy the image. They share
+its layers, so starting a second container from the same image is cheap.</li>
+<li><strong>Removing a container removes what it wrote.</strong> The writable layer belongs to
+the container. Delete the container and the to-dos you added go with it. To
+keep data, you store it outside the container; see
+<a href="/learn/content/keep-data-with-volumes-and-bind-mounts/">Keep data with volumes and bind mounts</a>.</li>
+</ul>
+<p>Layers are also shared <em>between</em> images. Every image built on the same Debian
+base stores that base layer once, and downloads it once.</p>
+<aside class="callout callout--tip" role="note"><p class="callout__label">tip</p><p><strong>See an image’s layers in Docker Desktop.</strong> Open the <strong>Images</strong> view and
+select an image. Its detail page lists the layers that make it up, the base images it was built on, the
+packages inside it, and any known vulnerabilities.</p></aside>
+<p>You build your own images from a recipe called a <strong>Dockerfile</strong>. The next path
+starts there, in
+<a href="/learn/content/write-your-first-dockerfile/">Write your first Dockerfile</a>, and
+<a href="/learn/content/how-image-layers-and-the-build-cache-work/">How image layers and the build cache work</a>
+goes further into layers.</p>
+<h2 id="where-images-come-from">Where images come from</h2>
+<p>Images are built once and then shared, so there has to be somewhere to share
+them. That’s a <strong>registry</strong>: a service that stores images so anyone with access
+can pull them. <strong>Docker Hub</strong> (<code>docker.io</code>) is Docker’s public registry and the
+default one. If you don’t name a registry, Docker uses Docker Hub. Other
+registries include GitHub Container Registry, Amazon ECR, Azure Container
+Registry, and Google Artifact Registry, and companies often run their own.</p>
+<p>Three words get mixed up here, so it’s worth pulling them apart:</p>
+<ul>
+<li>A <strong>registry</strong> is the service, such as Docker Hub.</li>
+<li>A <strong>repository</strong> is one named collection of images inside a registry, usually
+for one app. <code>library/node</code> holds Node.js images. A team’s
+<code>mobywhale/todo-app</code> would hold theirs.</li>
+<li>A <strong>tag</strong> names one image inside a repository, usually a version or variant:
+<code>22</code>, <code>22-slim</code>, <code>1.0</code>, <code>latest</code>. One image can carry several tags.</li>
+</ul>
+<svg role="img" aria-labelledby="reg-title reg-desc" viewBox="0 0 680 222" style="width:100%;max-width:44rem;height:auto;display:block;margin:1.75rem auto">
+  <title id="reg-title">A registry holds repositories, and a repository holds tagged images</title>
+  <desc id="reg-desc">The Docker Hub registry, docker.io, contains two repositories. The library/node repository holds images tagged 22, 22-slim, and 24-slim. The mobywhale/todo-app repository holds an image tagged both 1.0 and latest. The 22-slim tag is highlighted, with its full name, docker.io/library/node:22-slim, shown beneath it.</desc>
+  <defs>
+    <pattern id="reg-grid" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="var(--line)" opacity="0.55" />
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="680" height="222" fill="var(--paper)" />
+  <rect x="0" y="0" width="680" height="222" fill="url(#reg-grid)" />
+  <rect x="14" y="14" width="652" height="194" fill="none" stroke="var(--line)" stroke-width="1.25" stroke-dasharray="5 4" />
+  <text x="26" y="32" font-family="var(--font-mono)" font-size="9.5" letter-spacing="0.1em" fill="var(--muted)">REGISTRY · docker.io (DOCKER HUB)</text>
+  <!-- library/node -->
+  <rect x="30" y="46" width="330" height="146" fill="none" stroke="var(--line)" stroke-width="1.25" stroke-dasharray="5 4" />
+  <text x="42" y="64" font-family="var(--font-mono)" font-size="9.5" letter-spacing="0.1em" fill="var(--muted)">REPOSITORY · library/node</text>
+  <rect x="42" y="78" width="94" height="50" rx="4" fill="var(--paper)" stroke="var(--line)" stroke-width="1.25" />
+  <text x="89" y="100" font-family="var(--font-mono)" font-weight="700" font-size="12" fill="var(--ink)" text-anchor="middle">22</text>
+  <text x="89" y="117" font-family="var(--font-sans)" font-size="10" fill="var(--muted)" text-anchor="middle">tag</text>
+  <rect x="148" y="78" width="94" height="50" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2" />
+  <text x="195" y="100" font-family="var(--font-mono)" font-weight="700" font-size="12" fill="var(--ink)" text-anchor="middle">22-slim</text>
+  <text x="195" y="117" font-family="var(--font-sans)" font-size="10" fill="var(--muted)" text-anchor="middle">tag</text>
+  <rect x="254" y="78" width="94" height="50" rx="4" fill="var(--paper)" stroke="var(--line)" stroke-width="1.25" />
+  <text x="301" y="100" font-family="var(--font-mono)" font-weight="700" font-size="12" fill="var(--ink)" text-anchor="middle">24-slim</text>
+  <text x="301" y="117" font-family="var(--font-sans)" font-size="10" fill="var(--muted)" text-anchor="middle">tag</text>
+  <rect x="91" y="150" width="208" height="20" rx="10" fill="var(--ink)" />
+  <text x="195" y="164" font-family="var(--font-mono)" font-size="10" fill="var(--paper)" text-anchor="middle">docker.io/library/node:22-slim</text>
+  <line x1="195" y1="129" x2="195" y2="149" stroke="var(--muted)" stroke-width="1.25" stroke-dasharray="4 3" />
+  <!-- mobywhale/todo-app -->
+  <rect x="380" y="46" width="270" height="146" fill="none" stroke="var(--line)" stroke-width="1.25" stroke-dasharray="5 4" />
+  <text x="392" y="64" font-family="var(--font-mono)" font-size="9.5" letter-spacing="0.1em" fill="var(--muted)">REPOSITORY · mobywhale/todo-app</text>
+  <rect x="392" y="78" width="246" height="50" rx="4" fill="var(--paper)" stroke="var(--line)" stroke-width="1.25" />
+  <text x="515" y="100" font-family="var(--font-mono)" font-weight="700" font-size="12" fill="var(--ink)" text-anchor="middle">1.0 · latest</text>
+  <text x="515" y="117" font-family="var(--font-sans)" font-size="10" fill="var(--muted)" text-anchor="middle">two tags, one image</text>
+  <text x="515" y="164" font-family="var(--font-sans)" font-size="10" fill="var(--muted)" text-anchor="middle">A team's own repository</text>
+</svg>
+<p>Put together, those parts make an image’s full name:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>In <code>docker.io/library/node:22-slim</code></th>
+<th>If you leave it out</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Registry</td>
+<td><code>docker.io</code></td>
+<td>Docker uses Docker Hub</td>
+</tr>
+<tr>
+<td>Repository</td>
+<td><code>library/node</code></td>
+<td>Required</td>
+</tr>
+<tr>
+<td>Tag</td>
+<td><code>22-slim</code></td>
+<td>Docker uses <code>latest</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The first part of a repository name is its <strong>namespace</strong>: a Docker Hub user or
+organization, such as <code>mobywhale</code>. Docker Official Images live in the special
+<code>library</code> namespace, which you can leave out too. That’s why <code>node:22-slim</code> and
+<code>docker.io/library/node:22-slim</code> are the same image.</p>
+<p>You can see all of this in one command. <code>docker pull</code> downloads an image from a
+registry without running it. The terminal below is a simulation of a real run:
+select the command to see what it prints. To try it on your own machine, you
+need <a href="https://docs.docker.com/get-started/get-docker/">Docker Desktop or Docker Engine</a>.</p>
+<div class="interm" data-inline-terminal data-terminal-id="host" data-title="Your machine"><p class="interm__label">Your machine</p><div class="interm__static" data-interm-static><div class="interm__step"><pre class="interm__cmd" data-command>docker pull node:24-slim</pre><pre class="interm__out" data-output>24-slim: Pulling from library/node&#10;9130dcb32e62: Pull complete&#10;41b2195c3553: Already exists&#10;80ce8e2829e2: Pull complete&#10;98193c322145: Pull complete&#10;f0255b2bdd97: Pull complete&#10;Digest: sha256:55fb5f5a527ea2c5c4a95f963e48ef90aa38c7b346054fdc8ee9957a2b55d205&#10;Status: Downloaded newer image for node:24-slim&#10;docker.io/library/node:24-slim</pre></div></div></div>
+<p>Read it from the top:</p>
+<ul>
+<li><strong><code>Pulling from library/node</code></strong> is the repository. Docker filled in the
+<code>library</code> namespace for you.</li>
+<li><strong>Each line with an ID is a layer</strong> being downloaded and unpacked.</li>
+<li><strong><code>Already exists</code></strong> is layer sharing at work. This machine already had
+another image built on the same Debian base, so Docker skipped downloading
+that layer. On a fresh machine, you’d see <code>Pull complete</code> there instead.</li>
+<li><strong><code>Digest</code></strong> is the image’s content fingerprint. A tag can be moved to a newer
+image later, but a digest always means exactly these bytes.</li>
+<li><strong>The last line</strong> is the full name, with the registry and namespace filled in.</li>
+</ul>
+<p>You don’t need to pull images by hand very often. <code>docker run</code> pulls the image
+it needs if it isn’t on your machine yet.</p>
+<aside class="callout callout--note" role="note"><p class="callout__label">note</p><p>The registry decides who can pull. A <strong>public</strong> repository can be pulled by
+anyone; a <strong>private</strong> one only by accounts you grant access. Pushing an image to
+a repository of your own is covered in
+<a href="/learn/content/share-your-image-on-docker-hub/">Share your image on Docker Hub</a>.</p></aside>
+<h2 id="images-you-can-trust">Images you can trust</h2>
+<p>Anyone can publish to Docker Hub, so an image’s name alone doesn’t tell you who
+made it or whether it’s maintained. Docker Hub marks a few kinds of
+<strong>trusted content</strong> with badges, and these are the images to start from:</p>
+<ul>
+<li><strong>Docker Official Images</strong> are a curated set of images for operating systems,
+language runtimes, and common tools: <code>ubuntu</code>, <code>alpine</code>, <code>node</code>, <code>python</code>,
+<code>mysql</code>, and more. They’re documented, follow Dockerfile best practices, and
+are updated regularly. They’re the <code>library</code> namespace, so they have the
+shortest names. Most people start here.</li>
+<li><strong>Docker Hardened Images</strong> are minimal, production-ready base images that
+Docker maintains with near-zero known vulnerabilities, and that come with
+signed security metadata such as a software bill of materials (SBOM) and
+provenance. They live in their own registry, so their names start with
+<code>dhi.io</code>, as in <code>dhi.io/node</code>, and pulling them requires signing in with a
+free Docker account. They’re free and open source under Apache 2.0.</li>
+<li><strong>Verified Publisher images</strong> come from commercial software vendors whose
+identity Docker has verified.</li>
+<li><strong>Docker-Sponsored Open Source images</strong> come from open source projects in
+Docker’s sponsorship program.</li>
+</ul>
+<p>Everything else on Docker Hub is community content. Much of it is excellent,
+but check who publishes it and how recently it was updated before you build on
+it.</p>
+<aside class="callout callout--tip" role="note"><p class="callout__label">tip</p><p>For a comparison of Docker Official Images and Docker Hardened Images, and how to
+choose one as the base for your own image, see
+<a href="https://docs.docker.com/docker-hub/image-library/trusted-content/">Trusted content</a>
+and <a href="https://docs.docker.com/dhi/">Docker Hardened Images</a> in the Docker Docs.</p></aside>
+<h2 id="check-your-understanding">Check your understanding</h2>
+<div class="interactive" data-interactive="quick-check" data-config="{&quot;prompt&quot;:&quot;Select every one it describes&quot;,&quot;options&quot;:[{&quot;id&quot;:&quot;container&quot;,&quot;label&quot;:&quot;Container&quot;},{&quot;id&quot;:&quot;image&quot;,&quot;label&quot;:&quot;Image&quot;},{&quot;id&quot;:&quot;registry&quot;,&quot;label&quot;:&quot;Registry&quot;},{&quot;id&quot;:&quot;none&quot;,&quot;label&quot;:&quot;None of these&quot;}],&quot;exclusive&quot;:[&quot;none&quot;],&quot;done&quot;:{&quot;perfect&quot;:&quot;All six right. You have the model the rest of the path builds on.&quot;,&quot;retry&quot;:&quot;Worth another pass. Each answer says which one it is, and why.&quot;},&quot;questions&quot;:[{&quot;prompt&quot;:&quot;A read-only package of the files, runtime, and default command an app needs.&quot;,&quot;answer&quot;:[&quot;image&quot;],&quot;explain&quot;:&quot;An image. It never changes once built; to change it, you build a new one.&quot;},{&quot;prompt&quot;:&quot;A running process with its own filesystem, separate from your machine&#x27;s and from its neighbors&#x27;.&quot;,&quot;answer&quot;:[&quot;container&quot;],&quot;explain&quot;:&quot;A container. It&#x27;s an ordinary process, isolated, that starts from an image&#x27;s files.&quot;},{&quot;prompt&quot;:&quot;The place you push an image so a teammate or a CI server can pull it.&quot;,&quot;answer&quot;:[&quot;registry&quot;],&quot;explain&quot;:&quot;A registry, such as Docker Hub. It stores images so other machines can pull them.&quot;},{&quot;prompt&quot;:&quot;Brings its own operating system kernel.&quot;,&quot;answer&quot;:[&quot;none&quot;],&quot;explain&quot;:&quot;None of these. That&#x27;s a virtual machine. Containers share the host&#x27;s kernel, and an image holds operating system files but no kernel.&quot;},{&quot;prompt&quot;:&quot;Changes when the app saves a new to-do in its database.&quot;,&quot;answer&quot;:[&quot;container&quot;],&quot;explain&quot;:&quot;The container. Writes go to its own writable layer on top of the image, and the image stays exactly as it was. Delete the container and the to-do goes with it.&quot;},{&quot;prompt&quot;:&quot;Holds repositories, each with one or more tagged images.&quot;,&quot;answer&quot;:[&quot;registry&quot;],&quot;explain&quot;:&quot;A registry. In node:22-slim, library/node is the repository, 22-slim is the tag, and docker.io is the registry.&quot;}]}" data-title="Container, image, or registry?"><ol>
+<li><strong>A read-only package of the files, runtime, and default command an app
+needs:</strong> an image.</li>
+<li><strong>A running process with its own filesystem:</strong> a container.</li>
+<li><strong>The place you push an image so others can pull it:</strong> a registry.</li>
+<li><strong>Brings its own operating system kernel:</strong> none of these. That’s a virtual
+machine; containers share the host’s kernel.</li>
+<li><strong>Changes when the app saves a new to-do:</strong> the container, in its writable
+layer. The image doesn’t change.</li>
+<li><strong>Holds repositories, each with tagged images:</strong> a registry.</li>
+</ol></div>
+<h2 id="next">Next</h2>
+<p>You know what a container is, what it starts from, and where that comes from.
+Now run one: <a href="/learn/content/run-your-first-container/">Run your first container</a>
+gets the to-do app’s image and runs it, so you can open the app in your browser
+and look inside the container while it runs.</p>
+</div><astro-island uid="ZJSyf1" prefix="r1" component-url="/learn/_astro/InteractiveIsland.DkXM8t-Y.js" component-export="default" renderer-url="/learn/_astro/client.DgSA1Huc.js" props="{}" ssr client="idle" opts="{&quot;name&quot;:&quot;InteractiveIsland&quot;,&quot;value&quot;:true}"></astro-island><script type="module">for(let e of document.querySelectorAll(`a[data-video-id]`))e.addEventListener(`click`,t=>{if(t.metaKey||t.ctrlKey||t.shiftKey)return;t.preventDefault();let n=e.dataset.videoId??``,r=document.createElement(`iframe`);r.className=`video-embed__frame`,r.src=`https://www.youtube-nocookie.com/embed/${encodeURIComponent(n)}?autoplay=1&rel=0`,r.title=e.dataset.videoTitle??`YouTube video`,r.allow=`accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share`,r.allowFullscreen=!0,r.referrerPolicy=`strict-origin-when-cross-origin`,e.replaceWith(r),r.focus()});</script><section class="learning-context" aria-labelledby="path-membership-heading" data-pagefind-ignore><header class="learning-context__header"><span class="type-label">Learning paths</span><h2 id="path-membership-heading">Keep going on your route</h2></header><div class="route-list"><section class="route" aria-labelledby="route-get-started-with-docker-containers"><div class="route__route"><p class="route__label">Learning path · Step 1 of 4</p><h3 id="route-get-started-with-docker-containers"><a href="/learn/paths/get-started-with-docker-containers/">Get started with Docker containers</a></h3><ol class="route__steps"><li class="route__step--current"><span aria-current="step">What is a container?<span class="route__here"> · You are here</span></span></li><li><a href="/learn/content/run-your-first-container/?path=get-started-with-docker-containers">Run your first container</a></li><li><a href="/learn/content/keep-data-with-volumes-and-bind-mounts/?path=get-started-with-docker-containers">Keep data with volumes and bind mounts</a></li><li><a href="/learn/content/run-a-multi-container-app-with-compose/?path=get-started-with-docker-containers">Run a multi-container app with Compose</a></li></ol></div><a class="route__next" href="/learn/content/run-your-first-container/?path=get-started-with-docker-containers" rel="next"><span class="route__next-label">Up next</span><strong>Run your first container</strong><span class="route__next-meta">Guide · 20 min</span><span class="route__next-go" aria-hidden="true">Continue →</span></a></section></div></section><aside class="references" aria-labelledby="references-heading"><h2 id="references-heading">Continue with reference material</h2><ul><li><a href="https://docs.docker.com/get-started/docker-overview/">Docker overview ↗</a></li><li><a href="https://docs.docker.com/docker-hub/image-library/trusted-content/">Trusted content on Docker Hub ↗</a></li><li><a href="https://docs.docker.com/dhi/">Docker Hardened Images ↗</a></li><li><a href="https://docs.docker.com/engine/storage/drivers/">Storage drivers and image layers ↗</a></li></ul></aside></div><div class="page-columns__aside"><div class="aside-rail"><div class="toc" data-pagefind-ignore><p class="toc__title" id="toc-heading">Table of contents</p><nav aria-labelledby="toc-heading" data-toc><ul><li><a href="#what-a-container-is">What a container is</a><ul><li><a href="#containers-versus-virtual-machines">Containers versus virtual machines</a></li></ul></li><li><a href="#what-an-image-is">What an image is</a></li><li><a href="#where-images-come-from">Where images come from</a></li><li><a href="#images-you-can-trust">Images you can trust</a></li><li><a href="#check-your-understanding">Check your understanding</a></li><li><a href="#next">Next</a></li></ul></nav></div><script type="module">var e=document.querySelector(`[data-toc]`),t=(e?Array.from(e.querySelectorAll(`a[href^="#"]`)):[]).map(e=>({link:e,heading:document.getElementById(decodeURIComponent(e.hash.slice(1)))})).filter(e=>e.heading!==null),n,r=!1,i=()=>{r=!1;let e=t[0]?.link;for(let{link:n,heading:r}of t){if(r.getBoundingClientRect().top>=32)break;e=n}e!==n&&(n?.removeAttribute(`aria-current`),e?.setAttribute(`aria-current`,`true`),n=e)};t.length>0&&(window.addEventListener(`scroll`,()=>{r||(r=!0,requestAnimationFrame(i))},{passive:!0}),i());</script></div></div></div></main><footer class="site-footer" data-suite-footer="5"><div class="footer-main"><div class="footer-intro"><a class="footer-brand" href="/learn/">Docker Learn</a><p>Guided learning paths, videos, and hands-on guides for Docker.</p></div><nav aria-label="Learning resources"><ul class="footer-links"><li><a href="/learn/paths/">Learning paths</a></li><li><a href="/learn/content/">All guides</a></li><li><a href="https://docs.docker.com/">Docker Docs</a></li><li><a href="https://docs.docker.com/get-docker/">Install Docker</a></li></ul></nav></div><div class="footer-bottom"><nav class="footer-resources" aria-label="Learn resources"><a href="/learn/llms.txt">llms.txt</a></nav><nav class="footer-legal" aria-label="Legal and site information"><button type="button" id="ot-sdk-btn" class="ot-sdk-show-settings">Cookies Settings</button><a href="https://www.docker.com/legal/docker-terms-use/">Terms of Use</a><a href="https://www.dockerstatus.com/">Status</a><a href="https://www.docker.com/legal">Legal</a></nav><p class="footer-copyright">Copyright © 2013-2026 Docker Inc. All rights reserved.</p></div></footer></body></html>
